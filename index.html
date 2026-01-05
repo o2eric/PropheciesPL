@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>351 Proroctw Mesjańskich - Kompletny Katalog</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #2c3e50;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1800px; margin: 0 auto; }
+        header {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        h1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            font-size: 3em;
+            font-weight: 800;
+        }
+        .subtitle { color: #7f8c8d; font-size: 1.2em; margin-top: 10px; }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        .stat-value { font-size: 2.5em; font-weight: bold; }
+        .stat-label { font-size: 0.95em; opacity: 0.9; margin-top: 8px; }
+        .filter-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+        .filter-header {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 20px;
+            align-items: end;
+            margin-bottom: 25px;
+        }
+        .search-wrapper { position: relative; flex: 1; }
+        .search-wrapper input {
+            width: 100%;
+            padding: 15px 20px 15px 45px;
+            border: 2px solid #ecf0f1;
+            border-radius: 10px;
+            font-size: 1em;
+        }
+        .search-wrapper input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .search-wrapper::before {
+            content: '🔍';
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .reset-btn button {
+            padding: 15px 35px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+            white-space: nowrap;
+        }
+        .reset-btn button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+        .categories-label {
+            font-weight: 700;
+            color: #2c3e50;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+        .filter-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+        .checkbox-item input[type="checkbox"] {
+            margin-right: 8px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+        .checkbox-item label {
+            cursor: pointer;
+            user-select: none;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 40px;
+        }
+        .prophecies-column {
+            display: grid;
+            gap: 25px;
+        }
+        .prophecy-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-top: 5px solid #667eea;
+            transition: all 0.3s;
+        }
+        .prophecy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        .prophecy-header {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        .prophecy-id {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 700;
+        }
+        .prophecy-category {
+            display: inline-block;
+            background: #f0f2f5;
+            color: #667eea;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+        .prophecy-title {
+            font-size: 1.6em;
+            color: #667eea;
+            margin: 20px 0 12px 0;
+            font-weight: 700;
+        }
+        .prophecy-description {
+            color: #555;
+            font-size: 1.05em;
+            line-height: 1.7;
+            font-style: italic;
+            margin: 15px 0;
+        }
+        .references {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px solid #ecf0f1;
+        }
+        .reference-section { margin-bottom: 20px; }
+        .reference-label {
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 12px;
+            font-size: 0.95em;
+            text-transform: uppercase;
+        }
+        .testament-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #e3f2fd;
+            color: #1976d2;
+            border-radius: 5px;
+            font-size: 0.75em;
+            font-weight: 700;
+            margin-left: 10px;
+        }
+        .testament-badge.nt {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+        .reference {
+            background: #f8fafb;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            margin-bottom: 12px;
+        }
+        .reference.nt { border-left-color: #f57c00; }
+        .reference-citation {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.05em;
+        }
+        .reference-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 8px;
+        }
+        .ref-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 12px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.8em;
+            font-weight: 600;
+            transition: all 0.2s;
+            white-space: nowrap;
+            text-align: center;
+        }
+        .ref-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        .ref-link.deon { background: #d32f2f; }
+        .ref-link.deon:hover { background: #b71c1c; }
+        .ref-link.pawel { background: #388e3c; }
+        .ref-link.pawel:hover { background: #2e7d32; }
+        .ref-link.vulgata { background: #1976d2; }
+        .ref-link.vulgata:hover { background: #1565c0; }
+        .ref-link.niv { background: #7b1fa2; }
+        .ref-link.niv:hover { background: #6a1b9a; }
+        .sidebar {
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+        .sidebar-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-top: 5px solid #667eea;
+        }
+        .sidebar-title {
+            font-weight: 700;
+            font-size: 1.15em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        .books-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        .books-list::-webkit-scrollbar { width: 6px; }
+        .books-list::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
+        .books-list::-webkit-scrollbar-thumb { background: #667eea; border-radius: 10px; }
+        .book-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: #f8fafb;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .book-item:hover {
+            background: #667eea;
+            color: white;
+        }
+        .book-item input[type="checkbox"] {
+            margin-right: 10px;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            flex-shrink: 0;
+            accent-color: #667eea;
+        }
+        .book-item label {
+            cursor: pointer;
+            user-select: none;
+            flex: 1;
+            font-weight: 500;
+            font-size: 0.95em;
+        }
+        .no-results {
+            grid-column: 1/-1;
+            background: #f8fafb;
+            padding: 60px;
+            border-radius: 12px;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+        .loading {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 60px;
+            color: white;
+            font-size: 1.2em;
+        }
+        .error-message {
+            grid-column: 1/-1;
+            background: #ffebee;
+            border: 2px solid #ef5350;
+            color: #c62828;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+        }
+        @media (max-width: 1200px) {
+            .main-content { grid-template-columns: 1fr; }
+            .sidebar { position: static; }
+            .books-list {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+                max-height: none;
+            }
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            .filter-header { grid-template-columns: 1fr; }
+            .prophecy-card { padding: 20px; }
+            .prophecy-title { font-size: 1.3em; }
+            .reference-links { grid-template-columns: repeat(2, 1fr); }
+            .ref-link { font-size: 0.75em; padding: 8px 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📖 351 Proroctw Mesjańskich</h1>
+            <p class="subtitle">Kompletny katalog przepowiedni Starego Testamentu spełnionych w Chrystusie</p>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalCount">0</div>
+                    <div class="stat-label">Proroctw</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="filteredCount">0</div>
+                    <div class="stat-label">Wyświetlonych</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="categoryCount">0</div>
+                    <div class="stat-label">Kategorii</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="filter-section">
+            <div class="filter-header">
+                <div class="search-wrapper">
+                    <input type="text" id="searchInput" placeholder="Szukaj po tytule, opisie, księdze...">
+                </div>
+                <div class="reset-btn">
+                    <button onclick="resetFilters()">🔄 Reset</button>
+                </div>
+            </div>
+
+            <div class="categories-label">📚 Kategoria</div>
+            <div class="filter-categories" id="categoryFilter"></div>
+        </div>
+
+        <div class="main-content" id="mainContent">
+            <div class="loading" id="loadingContainer">⏳ Ładowanie proroctw...</div>
+            <div class="prophecies-column" id="propheciesContainer" style="display: none;"></div>
+            <div id="noResults" style="display: none;">
+                <div class="no-results">❌ Brak proroctw pasujących do kryteriów wyszukiwania</div>
+            </div>
+            <div id="errorContainer" style="display: none;"></div>
+
+            <aside class="sidebar" id="sidebar" style="display: none;">
+                <div class="sidebar-card">
+                    <div class="sidebar-title">📖 Księgi</div>
+                    <div class="books-list" id="booksList"></div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script>
+        let bibliaMap = {};
+
+        const FULL_BOOK_TO_CODE = {
+            "Księga Rodzaju": "Rdz", "Rodzaju": "Rdz",
+            "Wyjście": "Wj", "Księga Wyjścia": "Wj",
+            "Lewitów": "Kpł", "Księga Lewitów": "Kpł",
+            "Liczby": "Lb", "Księga Liczb": "Lb",
+            "Powtórzone Prawo": "Pwt", "Deuteronomium": "Pwt", "Księga Powtórzonego Prawa": "Pwt",
+            "Jozue": "Joz", "Księga Jozuego": "Joz",
+            "Sędziowie": "Sdz", "Księga Sędziów": "Sdz",
+            "Rut": "Rt", "Księga Rut": "Rt",
+            "1 Samuela": "1 Sm", "1 Księga Samuela": "1 Sm",
+            "2 Samuela": "2 Sm", "2 Księga Samuela": "2 Sm",
+            "1 Królewska": "1 Krl", "1 Księga Królewska": "1 Krl",
+            "2 Królewska": "2 Krl", "2 Księga Królewska": "2 Krl",
+            "1 Kroniki": "1 Krn", "1 Księga Kronik": "1 Krn",
+            "2 Kroniki": "2 Krn", "2 Księga Kronik": "2 Krn",
+            "Ezdrasza": "Ezd", "Księga Ezdrasza": "Ezd",
+            "Nehemiasza": "Ne", "Księga Nehemiasza": "Ne",
+            "Tobiasz": "Tb", "Księga Tobiasza": "Tb",
+            "Judyta": "Jdt", "Księga Judyty": "Jdt",
+            "Estera": "Est", "Księga Estery": "Est",
+            "1 Machabejska": "1 Mch", "1 Księga Machabejska": "1 Mch",
+            "2 Machabejska": "2 Mch", "2 Księga Machabejska": "2 Mch",
+            "Hioba": "Hi", "Księga Hioba": "Hi",
+            "Psalmów": "Ps", "Księga Psalmów": "Ps",
+            "Przysłów": "Prz", "Księga Przysłów": "Prz",
+            "Eklezjastes": "Koh", "Księga Eklezjastesa": "Koh",
+            "Pieśń nad Pieśniami": "Pnp",
+            "Mądrość": "Mdr", "Księga Mądrości": "Mdr",
+            "Syrak": "Syr", "Księga Syracha": "Syr",
+            "Izajasza": "Iz", "Księga Izajasza": "Iz",
+            "Jeremiasza": "Jr", "Księga Jeremiasza": "Jr",
+            "Lamentacje": "Lm", "Księga Lamentacji": "Lm",
+            "Baruch": "Ba", "Księga Barucha": "Ba",
+            "Ezechiela": "Ez", "Księga Ezechiela": "Ez",
+            "Daniela": "Dn", "Księga Daniela": "Dn",
+            "Ozeasza": "Oz", "Księga Ozeasza": "Oz",
+            "Joela": "Jl", "Księga Joela": "Jl",
+            "Amosa": "Am", "Księga Amosa": "Am",
+            "Obadiasza": "Ab", "Księga Obadiasza": "Ab",
+            "Jonasza": "Jon", "Księga Jonasza": "Jon",
+            "Micheasza": "Mi", "Księga Micheasza": "Mi",
+            "Nahuma": "Na", "Księga Nahuma": "Na",
+            "Habakuka": "Ha", "Księga Habakuka": "Ha",
+            "Sofoniasza": "So", "Księga Sofoniasza": "So",
+            "Aggeusza": "Ag", "Księga Aggeusza": "Ag",
+            "Zachariasza": "Za", "Księga Zachariasza": "Za",
+            "Malachiasza": "Ml", "Księga Malachiasza": "Ml",
+            "Ewangelia według św. Mateusza": "Mt", "Mateusza": "Mt",
+            "Ewangelia według św. Marka": "Mk", "Marka": "Mk",
+            "Ewangelia według św. Łukasza": "Łk", "Łukasza": "Łk",
+            "Ewangelia według św. Jana": "J", "Jana": "J",
+            "Dzieje Apostolskie": "Dz", "Dzieje": "Dz",
+            "List do Rzymian": "Rz", "Rzymian": "Rz",
+            "1 List do Koryntian": "1 Kor", "1 Koryntian": "1 Kor",
+            "2 List do Koryntian": "2 Kor", "2 Koryntian": "2 Kor",
+            "List do Galatów": "Ga", "Galatów": "Ga",
+            "List do Efezjan": "Ef", "Efezjan": "Ef",
+            "List do Filipian": "Flp", "Fillipian": "Flp", "Filipian": "Flp",
+            "List do Kolosan": "Kol", "Kolosan": "Kol",
+            "1 List do Tesaloniczan": "1 Tes", "1 Tesaloniczan": "1 Tes",
+            "2 List do Tesaloniczan": "2 Tes", "2 Tesaloniczan": "2 Tes",
+            "1 List do Tymoteusza": "1 Tm", "1 Tymoteusza": "1 Tm",
+            "2 List do Tymoteusza": "2 Tm", "2 Tymoteusza": "2 Tm",
+            "List do Tytusa": "Tt", "Tytusa": "Tt",
+            "List do Filemona": "Flm", "Filemona": "Flm",
+            "List do Hebrajczyków": "Hbr", "Hebrajczyków": "Hbr",
+            "List Jakuba": "Jk", "Jakuba": "Jk",
+            "1 List Piotra": "1 P", "1 Piotra": "1 P",
+            "2 List Piotra": "2 P", "2 Piotra": "2 P",
+            "1 List Jana": "1 J", "1 Jana": "1 J",
+            "2 List Jana": "2 J", "2 Jana": "2 J",
+            "3 List Jana": "3 J", "3 Jana": "3 J",
+            "List Judy": "Jud", "Judy": "Jud",
+            "Apokalipsa": "Ap"
+        };
+
+        const CODE_TO_PISMO_SWIETE = {
+            "Rdz": "Rdz", "Wj": "Wj", "Kpł": "Kpl", "Lb": "Lb", "Pwt": "Pwt",
+            "Joz": "Joz", "Sdz": "Sdz", "Rt": "Rt", "1 Sm": "1Sm", "2 Sm": "2Sm",
+            "1 Krl": "1Krl", "2 Krl": "2Krl", "1 Krn": "1Krn", "2 Krn": "2Krn",
+            "Ezd": "Ezd", "Ne": "Ne", "Tb": "Tb", "Jdt": "Jdt", "Est": "Est",
+            "1 Mch": "1Mch", "2 Mch": "2Mch", "Hi": "Hi", "Ps": "Ps", "Prz": "Prz",
+            "Koh": "Koh", "Pnp": "Pnp", "Mdr": "Mdr", "Syr": "Syr",
+            "Iz": "Iz", "Jr": "Jr", "Lm": "Lm", "Ba": "Ba", "Ez": "Ez",
+            "Dn": "Dn", "Oz": "Oz", "Jl": "Jl", "Am": "Am", "Ab": "Ab",
+            "Jon": "Jon", "Mi": "Mi", "Na": "Na", "Ha": "Ha", "So": "So",
+            "Ag": "Ag", "Za": "Za", "Ml": "Ml",
+            "Mt": "Mt", "Mk": "Mk", "Łk": "Lk", "J": "J", "Dz": "Dz",
+            "Rz": "Rz", "1 Kor": "1Kor", "2 Kor": "2Kor", "Ga": "Ga", "Ef": "Ef",
+            "Flp": "Flp", "Kol": "Kol", "1 Tes": "1Tes", "2 Tes": "2Tes",
+            "1 Tm": "1Tm", "2 Tm": "2Tm", "Tt": "Tt", "Flm": "Flm", "Hbr": "Hbr",
+            "Jk": "Jk", "1 P": "1P", "2 P": "2P", "1 J": "1J", "2 J": "2J", "3 J": "3J",
+            "Jud": "Jud", "Ap": "Ap"
+        };
+
+        const BOOK_NAME_MAP = {
+            "Rdz": "Genesis", "Wj": "Exodus", "Kpł": "Leviticus", "Lb": "Numbers", "Pwt": "Deuteronomy",
+            "Joz": "Joshua", "Sdz": "Judges", "Rt": "Ruth", "1 Sm": "1 Samuel", "2 Sm": "2 Samuel",
+            "1 Krl": "1 Kings", "2 Krl": "2 Kings", "1 Krn": "1 Chronicles", "2 Krn": "2 Chronicles",
+            "Ezd": "Ezra", "Ne": "Nehemiah", "Tb": "Tobit", "Jdt": "Judith", "Est": "Esther",
+            "1 Mch": "1 Maccabees", "2 Mch": "2 Maccabees", "Hi": "Job", "Ps": "Psalm", "Prz": "Proverbs",
+            "Koh": "Ecclesiastes", "Pnp": "Song of Songs", "Mdr": "Wisdom", "Syr": "Sirach",
+            "Iz": "Isaiah", "Jr": "Jeremiah", "Lm": "Lamentations", "Ba": "Baruch", "Ez": "Ezekiel",
+            "Dn": "Daniel", "Oz": "Hosea", "Jl": "Joel", "Am": "Amos", "Ab": "Obadiah",
+            "Jon": "Jonah", "Mi": "Micah", "Na": "Nahum", "Ha": "Habakkuk", "So": "Zephaniah",
+            "Ag": "Haggai", "Za": "Zechariah", "Ml": "Malachi",
+            "Mt": "Matthew", "Mk": "Mark", "Łk": "Luke", "J": "John", "Dz": "Acts",
+            "Rz": "Romans", "1 Kor": "1 Corinthians", "2 Kor": "2 Corinthians", "Ga": "Galatians", "Ef": "Ephesians",
+            "Flp": "Philippians", "Kol": "Colossians", "1 Tes": "1 Thessalonians", "2 Tes": "2 Thessalonians",
+            "1 Tm": "1 Timothy", "2 Tm": "2 Timothy", "Tt": "Titus", "Flm": "Philemon", "Hbr": "Hebrews",
+            "Jk": "James", "1 P": "1 Peter", "2 P": "2 Peter", "1 J": "1 John", "2 J": "2 John", "3 J": "3 John",
+            "Jud": "Jude", "Ap": "Revelation"
+        };
+
+        let allProphecies = [];
+        let filteredProphecies = [];
+        let allCategories = new Set();
+        let allBooks = new Set();
+        let selectedBooks = new Set();
+
+        const categoryOrder = {
+            "Narodziny": 1,
+            "Działalność": 2,
+            "Odrzucenie i Męka": 3,
+            "Zmartwychwstanie": 4,
+            "Paruzja i Nowe Stworzenie": 5
+        };
+
+        function parseReference(ref) {
+            try {
+                const match = ref.match(/^(.+?)\s+(\d+)[,:;]\s*(\d+(?:[–-]\d+)?)/);
+                if (!match) return null;
+                
+                const bookName = match[1];
+                const bookCode = FULL_BOOK_TO_CODE[bookName];
+                const chapter = parseInt(match[2]);
+                const verse = match[3];
+                
+                return bookCode ? {bookCode, bookName, chapter, verse} : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function getDeonLink(bookCode, chapter, verse = null) {
+            if (!bibliaMap[bookCode]) return null;
+            const chapterId = bibliaMap[bookCode][String(chapter)];
+            if (!chapterId) return null;
+            
+            let url = `https://biblia.deon.pl/rozdzial.php?id=${chapterId}`;
+            if (verse) url += `#W${verse}`;
+            return url;
+        }
+
+        function getPismoSwieteLinkV3(bookCode, chapter, verse) {
+            const psBookCode = CODE_TO_PISMO_SWIETE[bookCode];
+            if (!psBookCode) return null;
+            
+            let url = `https://pismoswiete.pl/app/#/tome/${psBookCode}/chapter/${chapter}`;
+            if (verse) url += `/${verse}`;
+            return url;
+        }
+
+        function getBibleGatewayLinks(bookCode, chapter, verse) {
+            const engBookName = BOOK_NAME_MAP[bookCode];
+            if (!engBookName) return null;
+            
+            const verseParam = verse ? `:${verse}` : '';
+            const passage = `${engBookName}+${chapter}${verseParam}`;
+            
+            return {
+                vulgata: `https://www.biblegateway.com/passage/?search=${passage}&version=VULGATE`,
+                niv: `https://www.biblegateway.com/passage/?search=${passage}&version=NIV`
+            };
+        }
+
+        async function loadData() {
+            try {
+                document.getElementById('loadingContainer').style.display = 'block';
+                
+                const mapResponse = await fetch('biblia_map.json');
+                if (!mapResponse.ok) throw new Error(`Błąd ładowania mapy Deon: HTTP ${mapResponse.status}`);
+                bibliaMap = await mapResponse.json();
+                
+                const prophecyResponse = await fetch('proroctwa1.json');
+                if (!prophecyResponse.ok) throw new Error(`Błąd ładowania proroctw: HTTP ${prophecyResponse.status}`);
+                allProphecies = await prophecyResponse.json();
+                
+                if (!Array.isArray(allProphecies)) {
+                    throw new Error('Proroctwa nie są tablicą JSON');
+                }
+                
+                allProphecies = allProphecies.filter((p, i, a) => 
+                    a.findIndex(t => t.id === p.id) === i
+                );
+
+                document.getElementById('totalCount').textContent = allProphecies.length;
+                initializeApp();
+                document.getElementById('loadingContainer').style.display = 'none';
+            } catch (error) {
+                showError(`⚠️ ${error.message}`);
+                console.error('Błąd:', error);
+            }
+        }
+
+        function showError(message) {
+            const errorContainer = document.getElementById('errorContainer');
+            errorContainer.innerHTML = `<div class="error-message">${message}</div>`;
+            errorContainer.style.display = 'block';
+            document.getElementById('loadingContainer').style.display = 'none';
+        }
+
+        function initializeApp() {
+            allProphecies.forEach(p => {
+                if (p.category) allCategories.add(p.category);
+                if (p.book) allBooks.add(p.book);
+            });
+            selectedBooks = new Set(allBooks);
+            
+            document.getElementById('categoryCount').textContent = allCategories.size;
+            initializeFilters();
+            applyFilters();
+        }
+
+        function initializeFilters() {
+            const categoryFilter = document.getElementById('categoryFilter');
+            const sortedCategories = Array.from(allCategories).sort((a, b) => 
+                (categoryOrder[a] || 999) - (categoryOrder[b] || 999)
+            );
+            
+            sortedCategories.forEach(cat => {
+                const div = document.createElement('div');
+                div.className = 'checkbox-item';
+                div.innerHTML = `<input type="checkbox" class="category-checkbox" value="${cat}" checked><label>${cat}</label>`;
+                categoryFilter.appendChild(div);
+                div.querySelector('input').addEventListener('change', applyFilters);
+            });
+
+            const booksList = document.getElementById('booksList');
+            const sortedBooks = Array.from(allBooks).sort();
+            sortedBooks.forEach(book => {
+                const div = document.createElement('div');
+                div.className = 'book-item';
+                div.innerHTML = `<input type="checkbox" class="book-checkbox" value="${book}" checked><label>${book}</label>`;
+                booksList.appendChild(div);
+                div.querySelector('input').addEventListener('change', (e) => {
+                    if (e.target.checked) selectedBooks.add(book);
+                    else selectedBooks.delete(book);
+                    applyFilters();
+                });
+            });
+
+            document.getElementById('searchInput').addEventListener('input', applyFilters);
+        }
+
+        function applyFilters() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const selectedCategories = new Set(
+                Array.from(document.querySelectorAll('.category-checkbox:checked')).map(cb => cb.value)
+            );
+
+            filteredProphecies = allProphecies.filter(prophecy => {
+                const matchesSearch = 
+                    (prophecy.title || '').toLowerCase().includes(searchTerm) ||
+                    (prophecy.description || '').toLowerCase().includes(searchTerm) ||
+                    (prophecy.book || '').toLowerCase().includes(searchTerm) ||
+                    (prophecy.nt || '').toLowerCase().includes(searchTerm);
+                const matchesCategory = selectedCategories.has(prophecy.category);
+                const matchesBook = selectedBooks.has(prophecy.book);
+                return matchesSearch && matchesCategory && matchesBook;
+            });
+
+            filteredProphecies.sort((a, b) => 
+                (categoryOrder[a.category] || 999) - (categoryOrder[b.category] || 999)
+            );
+            
+            renderProphecies();
+            document.getElementById('filteredCount').textContent = filteredProphecies.length;
+        }
+
+        function renderProphecies() {
+            const container = document.getElementById('propheciesContainer');
+            const noResults = document.getElementById('noResults');
+            const sidebar = document.getElementById('sidebar');
+
+            if (filteredProphecies.length === 0) {
+                container.style.display = 'none';
+                noResults.style.display = 'block';
+                sidebar.style.display = 'none';
+                return;
+            }
+
+            container.style.display = 'grid';
+            noResults.style.display = 'none';
+            sidebar.style.display = 'block';
+            container.innerHTML = '';
+
+            filteredProphecies.forEach((prophecy) => {
+                const card = createProphecyCard(prophecy);
+                container.appendChild(card);
+            });
+        }
+
+        function createProphecyCard(prophecy) {
+            const card = document.createElement('div');
+            card.className = 'prophecy-card';
+
+            const stParsed = parseReference(`${prophecy.book} ${prophecy.chapter},${prophecy.verses}`);
+            let stLinksHTML = '';
+            if (stParsed) {
+                const deonLinkST = getDeonLink(stParsed.bookCode, stParsed.chapter, stParsed.verse);
+                const pismoSwieteLinkST = getPismoSwieteLinkV3(stParsed.bookCode, stParsed.chapter, stParsed.verse);
+                const bibleLinksVulgNIV = getBibleGatewayLinks(stParsed.bookCode, stParsed.chapter, stParsed.verse);
+                
+                if (bibleLinksVulgNIV) {
+                    stLinksHTML = `<div class="reference-links">
+                        ${deonLinkST ? `<a href="${deonLinkST}" target="_blank" class="ref-link deon">🔴 Deon</a>` : ''}
+                        ${pismoSwieteLinkST ? `<a href="${pismoSwieteLinkST}" target="_blank" class="ref-link pawel">🟢 Św. Paweł</a>` : ''}
+                        <a href="${bibleLinksVulgNIV.vulgata}" target="_blank" class="ref-link vulgata">🔵 Vulgata</a>
+                        <a href="${bibleLinksVulgNIV.niv}" target="_blank" class="ref-link niv">🟣 ENG</a>
+                    </div>`;
+                }
+            }
+
+            let ntHTML = '';
+            if (prophecy.nt) {
+                const ntParsed = parseReference(prophecy.nt);
+                if (ntParsed) {
+                    const deonLinkNT = getDeonLink(ntParsed.bookCode, ntParsed.chapter, ntParsed.verse);
+                    const pismoSwieteLinkNT = getPismoSwieteLinkV3(ntParsed.bookCode, ntParsed.chapter, ntParsed.verse);
+                    const bibleLinksNT = getBibleGatewayLinks(ntParsed.bookCode, ntParsed.chapter, ntParsed.verse);
+                    
+                    if (bibleLinksNT) {
+                        const ntLinksHTML = `<div class="reference-links">
+                            ${deonLinkNT ? `<a href="${deonLinkNT}" target="_blank" class="ref-link deon">🔴 Deon</a>` : ''}
+                            ${pismoSwieteLinkNT ? `<a href="${pismoSwieteLinkNT}" target="_blank" class="ref-link pawel">🟢 Św. Paweł</a>` : ''}
+                            <a href="${bibleLinksNT.vulgata}" target="_blank" class="ref-link vulgata">🔵 Vulgata</a>
+                            <a href="${bibleLinksNT.niv}" target="_blank" class="ref-link niv">🟣 ENG</a>
+                        </div>`;
+                        
+                        ntHTML = `<div class="reference-section">
+                            <div class="reference-label">✅ Wypełnienie (Nowy Testament) <span class="testament-badge nt">NT</span></div>
+                            <div class="reference nt">
+                                <div class="reference-citation">${prophecy.nt}</div>
+                                ${ntLinksHTML}
+                            </div>
+                        </div>`;
+                    }
+                }
+            }
+
+            card.innerHTML = `
+                <div class="prophecy-header">
+                    <span class="prophecy-id">#${prophecy.id}</span>
+                    <span class="prophecy-category">${prophecy.category}</span>
+                </div>
+                <div class="prophecy-title">${prophecy.title}</div>
+                <div class="prophecy-description">"${prophecy.description}"</div>
+                <div class="references">
+                    <div class="reference-section">
+                        <div class="reference-label">📖 Źródło (Stary Testament) <span class="testament-badge">ST</span></div>
+                        <div class="reference">
+                            <div class="reference-citation">${prophecy.book} ${prophecy.chapter}:${prophecy.verses}</div>
+                            ${stLinksHTML}
+                        </div>
+                    </div>
+                    ${ntHTML}
+                </div>
+            `;
+            return card;
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.querySelectorAll('.category-checkbox').forEach(cb => cb.checked = true);
+            document.querySelectorAll('.book-checkbox').forEach(cb => cb.checked = true);
+            selectedBooks = new Set(allBooks);
+            applyFilters();
+        }
+
+        document.addEventListener('DOMContentLoaded', loadData);
+    </script>
+</body>
+</html>
