@@ -100,6 +100,7 @@
         .meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .5rem; font: .8125rem var(--ui); color: var(--muted); }
         .copy { display: inline-flex; align-items: center; justify-content: flex-end; min-height: 44px; min-width: 44px; color: var(--muted); }
         .copy:hover, .copy:focus-visible { color: var(--rubric); }
+        .meta .actions { display: flex; gap: 1rem; }
         @media (min-width: 40rem) {
             .entry { padding: 1.25rem 1.5rem .25rem; }
             .synopsis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; }
@@ -221,6 +222,9 @@
         (plik septuaginta.json na tej samej licencji).
         Fragmenty Biblii Tysiąclecia (© Pallottinum) i NIV (© Biblica) przytaczane są w celach edukacyjnych,
         tylko w zakresie cytowanych wersetów; pełne prawa należą do wydawców.
+        <p><strong>Widzisz błąd albo coś wartego uwagi?</strong>
+        <a href="https://github.com/o2eric/PropheciesPL/issues/new" target="_blank" rel="noopener">Napisz zgłoszenie</a>
+        albo użyj „zgłoś uwagę” przy wpisie. Potrzebne jest konto GitHub, a zgłoszenie jest publiczne.</p>
         <p id="prawa"><strong>Proof of Concept.</strong> Prywatny, niekomercyjny eksperyment: bez reklam, opłat i kont,
         bez gwarancji poprawności i dostępności. Nie jest powiązany z wydawcami ani przez nich zatwierdzony.
         Właściciel praw może zażądać usunięcia materiału: <a href="https://github.com/o2eric/PropheciesPL/issues" target="_blank" rel="noopener">zgłoszenie na GitHubie</a>.</p>
@@ -869,6 +873,11 @@
             return cite;
         }
 
+        // uwagi czytelników trafiają do publicznych zgłoszeń na GitHubie
+        function feedbackURL(title) {
+            return `https://github.com/o2eric/PropheciesPL/issues/new?${new URLSearchParams({ title, body: "Co zwróciło Twoją uwagę?\n\n" })}`;
+        }
+
         function renderEntry(p) {
             const [st, ...nt] = p.refs;
             const copy = el("a", { className: "copy", href: `#p-${p.id}` }, "kopiuj link");
@@ -880,7 +889,11 @@
                 el("div", { className: "synopsis" },
                     el("div", {}, el("h3", {}, "Stary Testament"), el("div", { className: "refs" }, renderRef(st))),
                     el("div", {}, el("h3", {}, "Nowy Testament"), el("div", { className: "refs" }, ...nt.map(renderRef)))),
-                el("div", { className: "meta" }, el("span", {}, p.category), copy));
+                el("div", { className: "meta" }, el("span", {}, p.category),
+                    el("span", { className: "actions" },
+                        external(feedbackURL(`Uwaga do proroctwa ${p.id}: ${p.title}`), "zgłoś uwagę",
+                            { className: "copy", ariaLabel: `Zgłoś uwagę do proroctwa ${p.id}` }),
+                        copy)));
         }
 
         // odnośnik działa też bez schowka: kliknięcie i tak ustawia #p-<id> w pasku adresu

@@ -220,6 +220,15 @@ Nazwy nagrań: `audio/<warstwa>/<Księga>_<rozdział>_<werset>.mp3` (spacje jako
 | **Wyjście** | `probka.zip` do rozpakowania w `audio/` |
 | **Stan** | **nie uruchomiono na GPU**; projekt Chatterbox jest wycofany; przed publikacją sprawdzić warunki wzorców głosu |
 
+### P10. Uwagi czytelników
+
+| | |
+| --- | --- |
+| **Wejście** | „zgłoś uwagę” przy wpisie albo odnośnik w stopce |
+| **Przetwarzanie** | otwarcie formularza GitHub Issues z numerem i tytułem proroctwa w temacie |
+| **Wyjście** | publiczne zgłoszenie w repozytorium; strona niczego nie zbiera |
+| **Ograniczenie** | wymaga konta GitHub |
+
 ## 7. Interfejs `/fragment`
 
 | Zapytanie | Źródło |
