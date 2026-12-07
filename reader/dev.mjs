@@ -13,6 +13,8 @@ createServer(async (req, res) => {
             res.writeHead(out.status, Object.fromEntries(out.headers));
             return res.end(Buffer.from(await out.arrayBuffer()));
         }
+        // lokalnie bez klucza: strona używa lektora przeglądarki
+        if (url.pathname === "/tts") return res.writeHead(200, { "content-type": "application/json" }).end('{"ok":false}');
         // tylko spis i nagrania o przewidywalnych nazwach, żadnych innych ścieżek
         const audio = decodeURIComponent(url.pathname).match(/^\/audio\/(index\.json|[a-z]+\/[\p{L}\d_]+\.mp3)$/u);
         const file = audio ? `audio/${audio[1]}` : FILES[url.pathname];

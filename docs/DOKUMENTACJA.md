@@ -51,6 +51,7 @@ Serwer robi tylko dwie rzeczy: podaje pliki i pośredniczy w pobieraniu cytowany
 | `slownik.json` | 3314 haseł słownikowych |
 | `septuaginta.json` | 382 wersety Septuaginty (8 oznaczonych jako niepełne) |
 | `reader/worker.js` | pobieranie i wycinanie wersetów ze źródeł |
+| `reader/tts.js` | lektor w chmurze, limit i kontrola dostępu |
 | `reader/site.js` | wejście publicznego Workera: pliki + ograniczony `/fragment` |
 | `reader/dozwolone.mjs` | wylicza listę dozwolonych zapytań |
 | `reader/build.mjs` | składa `dist/` |
@@ -171,10 +172,19 @@ Ctrl/⌘/Shift + klik otwiera źródło jak zwykły link. Zakres wersetów w jed
 | | |
 | --- | --- |
 | **Wejście** | tekst linii lub słowo; opcjonalnie `audio/index.json` i pliki MP3 |
-| **Przetwarzanie** | jeśli jest nagranie, odtwarza MP3 („słuchaj”); jeśli nie, używa lektora przeglądarki („czytaj”) |
+| **Przetwarzanie** | kolejno: nagranie MP3, lektor w chmurze (oba „słuchaj”), lektor przeglądarki („czytaj”) |
 | **Wyjście** | dźwięk |
 
 Języki lektora: polski, włoski (dla łaciny, wymowa kościelna), angielski, nowogrecki, hebrajski współczesny.
+
+**Lektor w chmurze** (`reader/tts.js`, test `reader/tts.test.mjs`): Google Chirp 3 HD, męski głos Charon.
+
+- Włącza się, gdy Worker ma sekret `GOOGLE_TTS_KEY` (panel Cloudflare: Worker → Settings → Variables and Secrets).
+- `GET /tts?status` → `{ ok }`; `GET /tts?lang=…&text=…[&sig=…]` → MP3, z obsługą `Range` (wymaga jej iOS).
+- Czyta tylko teksty ze strony: oryginały z listy skrótów `dist/tts-dozwolone.json`, przekłady z podpisem z `/fragment`.
+- Limit 900 000 znaków miesięcznie (Durable Object `Licznik`); po nim `429` i lektor przeglądarki.
+- Pamięć podręczna: przekłady dobę, oryginały 30 dni. Czytany tekst trafia do Google.
+- Płatności w Google muszą być włączone; darmowa pula to 1 mln znaków miesięcznie. Zużycie tego samego projektu poza serwisem licznik nie widzi.
 
 **Safari na iOS**
 - Tryb cichy wycisza lektora. Strona o tym informuje; kodem nie da się tego obejść.
