@@ -7,14 +7,14 @@ Układ **IPO**: dla każdego procesu wejście (Input), przetwarzanie (Process), 
 
 Katalog 351 zapowiedzi mesjańskich: fragment Starego Testamentu i odpowiadający mu fragment Nowego.
 Czytelnik porównuje przekłady linia pod linią, sprawdza znaczenia pojedynczych słów i może posłuchać tekstu.
-Projekt hobbystyczno-akademicki, bez kont użytkowników i bez bazy danych.
+Wersja hobbystyczna (Proof of Concept): prywatna, niekomercyjna, bez kont użytkowników i bazy danych treści.
 
 | W zakresie | Poza zakresem |
 | --- | --- |
 | katalog, filtry, wyszukiwanie, linki do wpisu | konta, komentarze, notatki |
 | dymek z 4–5 warstwami tekstu | przechowywanie Biblii Tysiąclecia i NIV |
 | słownik słów hebrajskich i greckich | weryfikacja teologiczna zestawienia |
-| odsłuch (lektor przeglądarki, opcjonalne nagrania) | wymowa starożytna |
+| odsłuch (Google WaveNet, lektor przeglądarki, opcjonalne nagrania) | wymowa starożytna |
 
 ## 2. Architektura
 
@@ -29,15 +29,30 @@ flowchart LR
   subgraph CF["Cloudflare Worker: pismo-lewandowski-studio"]
     AS[pliki statyczne]
     FR["/fragment (pośrednik)"]
+    TT["/tts (lektor)"]
+    DO[(Licznik znaków)]
   end
   U[przeglądarka] --> AS
   U --> FR --> DE[biblia.deon.pl]
   FR --> BG[biblegateway.com]
+  U --> TT --> GT[Google Text-to-Speech]
+  TT --> DO
   U --> WS[lektor przeglądarki]
 ```
 
 Jedna strona w `index.html` (HTML, CSS i JavaScript bez bibliotek i bez kompilacji).
-Serwer robi tylko dwie rzeczy: podaje pliki i pośredniczy w pobieraniu cytowanych wersetów, bo źródła blokują zapytania prosto z przeglądarki (CORS).
+Serwer robi trzy rzeczy: podaje pliki, pośredniczy w pobieraniu cytowanych wersetów (źródła blokują zapytania prosto z przeglądarki, CORS)
+i czyta teksty głosem Google, tak że klucz nigdy nie trafia do przeglądarki.
+
+### Przepływ end-to-end (jeden odsłuch)
+
+| Krok | Wejście | Przetwarzanie | Wyjście |
+| --- | --- | --- | --- |
+| 1 | adres strony | Worker podaje pliki z `dist/` | lista 351 wpisów (P4) |
+| 2 | odnośnik | `/fragment` pobiera wersety i dokłada podpisy | dymek z tekstami (P6) |
+| 3 | „słuchaj” | `/tts` sprawdza podpis lub listę skrótów, potem pamięć podręczną | zgoda albo `403` |
+| 4 | nowy tekst | `Licznik` dolicza znaki, Google syntetyzuje MP3 | nagranie, obsługa `Range` |
+| 5 | błąd lub limit | strona wymienia przycisk na „czytaj” | lektor przeglądarki |
 
 ## 3. Pliki
 
@@ -52,6 +67,7 @@ Serwer robi tylko dwie rzeczy: podaje pliki i pośredniczy w pobieraniu cytowany
 | `septuaginta.json` | 382 wersety Septuaginty (8 oznaczonych jako niepełne) |
 | `reader/worker.js` | pobieranie i wycinanie wersetów ze źródeł |
 | `reader/tts.js` | lektor w chmurze, limit i kontrola dostępu |
+| `reader/tts.test.mjs` | test lektora bez sieci |
 | `reader/site.js` | wejście publicznego Workera: pliki + ograniczony `/fragment` |
 | `reader/dozwolone.mjs` | wylicza listę dozwolonych zapytań |
 | `reader/build.mjs` | składa `dist/` |
@@ -211,7 +227,9 @@ Nazwy nagrań: `audio/<warstwa>/<Księga>_<rozdział>_<werset>.mp3` (spacje jako
 | `?id=<rozdział Deon>&od=<n>&do=<m>` | biblia.deon.pl (BT) |
 | `?v=VULGATE\|NIV\|NRSVCE&ref=<Book c:v[-v]>` | biblegateway.com |
 
-Odpowiedź `200`: `{ "verses": [ { "n" lub "key", "text" } ], "source": "<adres>" }`, `cache-control: public, max-age=3600`.
+Odpowiedź `200`: `{ "verses": [ { "n" lub "key", "text", "sig" } ], "source": "<adres>" }`. `sig` pojawia się, gdy Worker ma klucz.
+Worker ustawia `max-age=3600`, ale na domenie przeglądarka dostaje 14400; strona pobiera więc z `cache: "no-cache"`,
+inaczej kopia sprzed dodania lub zmiany klucza wyłącza głos Google.
 
 | Kod | Znaczenie |
 | --- | --- |
@@ -221,6 +239,16 @@ Odpowiedź `200`: `{ "verses": [ { "n" lub "key", "text" } ], "source": "<adres>
 | 502 | źródło nie odpowiada |
 
 Publicznie przechodzą tylko zapytania, które wysyła sama aplikacja (1923). Niczego nie zapisujemy poza pamięcią podręczną Cloudflare.
+
+### Interfejs `/tts`
+
+| Zapytanie | Odpowiedź |
+| --- | --- |
+| `?status` | `{ "ok": true }`, gdy jest klucz |
+| `?lang=he\|grc&text=…` | `200`/`206` MP3 dla tekstu z listy skrótów |
+| `?lang=pl\|la\|en&text=…&sig=…` | `200`/`206` MP3 dla podpisanego wersetu |
+
+Kody błędów: `400` złe parametry, `403` tekst spoza strony lub zły podpis, `405` metoda, `429` limit miesięczny, `502` błąd Google, `503` brak klucza.
 
 ## 8. Eksploatacja
 
@@ -232,6 +260,11 @@ Publicznie przechodzą tylko zapytania, które wysyła sama aplikacja (1923). Ni
 | wdrożenie | `npx wrangler@4.171.1 deploy` (sam uruchamia `reader/build.mjs`) |
 | cofnięcie wersji | `npx wrangler@4.171.1 rollback` |
 | wylogowanie | `npx wrangler@4.171.1 logout` |
+
+**Klucz lektora:** projekt Google `pismo-tts` → Dane logowania → klucz ograniczony do Cloud Text-to-Speech API →
+Cloudflare: Worker → Settings → Variables and Secrets → Secret `GOOGLE_TTS_KEY`. Wymiana po wycieku: usuń klucz w Google, utwórz nowy, podmień sekret.
+
+**Wyłączenie lektora:** usuń sekret; strona wróci do lektora przeglądarki. **Wyłączenie serwisu:** usuń domenę Workera w Cloudflare.
 
 **Po zmianie danych:** `node test.js`, potem wdrożenie; lista dozwolonych zapytań przeliczy się sama.
 
@@ -246,13 +279,18 @@ Publicznie przechodzą tylko zapytania, które wysyła sama aplikacja (1923). Ni
 | 403 w dymku | wdrożono bez przeliczenia listy | wdróż ponownie |
 | brak przycisków czytania | brak głosu w przeglądarce | Edge albo dodanie głosu w systemie |
 | cisza na iPhonie | tryb cichy | wyłącz |
+| „czytaj” zamiast „słuchaj” | brak sekretu, stara karta albo limit | sprawdź `/tts?status`, odśwież stronę |
+| `502` z `/tts` | klucz, płatności lub limit w Google | dziennik Workera, konsola Google |
 
 Serwis nie ma monitoringu ani alertów; awarię źródła widać dopiero w dymku.
 
 ## 9. Testy
 
 `node test.js` sprawdza: dane katalogu i linki, przeliczanie numeracji, kompletność słów i haseł, Septuagintę,
-nazwy nagrań, opis gramatyczny przyimków, wybór głosu oraz to, że `dist/` się buduje.
+nazwy nagrań, opis gramatyczny przyimków, wybór głosu, to, że `dist/` się buduje, oraz lektora w chmurze
+(odmowy, podpisy, `Range`, limit) na udawanym Google.
+
+**Sprawdzone ręcznie 7.12.2026:** synteza na żywo w pięciu językach (`200` i `206`). Brzmienia i fizycznego iPhone’a nie sprawdzono.
 
 **Nie sprawdza:** wycinania tekstu z prawdziwych stron źródłowych, wyglądu, zachowania w przeglądarkach.
 
@@ -264,6 +302,9 @@ nazwy nagrań, opis gramatyczny przyimków, wybór głosu oraz to, że `dist/` s
 - Publiczne są wyłącznie pliki z `dist/`.
 - W repozytorium nie ma kluczy ani haseł.
 - Lektor przeglądarki może wysyłać czytany tekst do dostawcy głosu (np. głosy internetowe w Edge).
+- Klucz Google jest tylko sekretem Workera; `.env*` i `.dev.vars*` są pomijane przez git.
+- Cloudflare przetwarza adresy IP; czytany tekst trafia do Google. Informacja o tym jest w stopce.
+- Strona ma `noindex, noarchive`, czyli prosi wyszukiwarki, aby jej nie indeksowały. To nie jest ograniczenie dostępu.
 
 ## 11. Licencje i prawa
 
@@ -274,10 +315,16 @@ nazwy nagrań, opis gramatyczny przyimków, wybór głosu oraz to, że `dist/` s
 | Wulgata klementyńska | domena publiczna |
 | STEPBible | CC BY 4.0, wymagane przypisanie (stopka) |
 | Septuaginta (QuantForge/lxx) | CC BY-SA 4.0; `septuaginta.json` na tej samej licencji |
+| nagrania z chmury | synteza z tekstów powyżej; nie zmienia praw do tekstu |
+| NRSVCE (księgi deuterokanoniczne) | © właściciel przekładu, jak NIV |
 | lista odnośników | alphaadv.net, podane źródło |
 | kod | plik `LICENSE` w repozytorium |
 
 Prawo cytatu przy tej skali nie jest pewne. To największe ryzyko publicznej wersji.
+Strona może pokazać 1141 unikalnych wersetów, a ogólna zgoda Biblica na NIV obejmuje do 500 (<https://www.biblica.com/permissions/>).
+Oznaczenie „PoC” informuje o charakterze projektu, ale nie zastępuje zgody właściciela praw.
+
+Zgłoszenia właścicieli praw: <https://github.com/o2eric/PropheciesPL/issues>.
 
 ## 12. Decyzje
 
@@ -288,13 +335,14 @@ Prawo cytatu przy tej skali nie jest pewne. To największe ryzyko publicznej wer
 | lista dozwolonych zapytań | pośrednik nie może służyć do pobierania Biblii |
 | jasny motyw domyślny | czytelność na telefonie |
 | usunięte „przekłady” przy odnośnikach | te same linki są w dymku |
+| Google WaveNet | darmowa pula 4 mln znaków pokrywa wszystkie teksty strony |
+| lektor przez Worker | klucz nie trafia do przeglądarki, czytane są tylko teksty strony |
 
 ## 13. Ograniczenia i następne kroki
 
 1. Zapytać Pallottinum i Biblicę o zgodę.
 2. Przejrzeć merytorycznie tytuły, opisy i maszynowe tłumaczenia słownika.
 3. Przetestować odsłuch na iPhonie i telefonie z Androidem.
-4. Zdecydować o nagraniach (próbka na Kaggle) albo o głosach z chmury.
-5. Uporządkować skrypty budowy danych, aby działały od zera.
-6. Dodać prosty monitoring `/fragment`.
-7. Scalić gałąź z `main` i wypchnąć na GitHub (decyzja właściciela).
+4. Uporządkować skrypty budowy danych, aby działały od zera.
+5. Dodać prosty monitoring `/fragment` i `/tts`.
+6. Scalić gałąź z `main` (decyzja właściciela).

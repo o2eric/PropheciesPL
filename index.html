@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#F7F5F0">
+    <meta name="robots" content="noindex, noarchive">
     <script id="theme-init">try { if (localStorage.getItem("motyw") === "ciemny") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
     <title>351 proroctw mesjańskich — synopsa</title>
     <meta name="description" content="351 zapowiedzi Mesjasza ze Starego Testamentu i ich wypełnienie w Nowym, obok siebie.">
@@ -170,6 +171,7 @@
         <h1>351 proroctw mesjańskich</h1>
         <button type="button" id="theme" aria-label="Włącz ciemny motyw">Ciemny</button>
         <p>Dotknij odnośnika, by porównać przekłady.</p>
+        <p><small>Wersja hobbystyczna (Proof of Concept), niekomercyjna. <a href="#prawa">Prawa i prywatność</a></small></p>
     </header>
 
     <div class="toolbar" id="toolbar" role="search">
@@ -218,7 +220,13 @@
         <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>
         (plik septuaginta.json na tej samej licencji).
         Fragmenty Biblii Tysiąclecia (© Pallottinum) i NIV (© Biblica) przytaczane są w celach edukacyjnych,
-        tylko w zakresie cytowanych wersetów; pełne prawa należą do wydawców.</footer>
+        tylko w zakresie cytowanych wersetów; pełne prawa należą do wydawców.
+        <p id="prawa"><strong>Proof of Concept.</strong> Prywatny, niekomercyjny eksperyment: bez reklam, opłat i kont,
+        bez gwarancji poprawności i dostępności. Nie jest powiązany z wydawcami ani przez nich zatwierdzony.
+        Właściciel praw może zażądać usunięcia materiału: <a href="https://github.com/o2eric/PropheciesPL/issues" target="_blank" rel="noopener">zgłoszenie na GitHubie</a>.</p>
+        <p><strong>Prywatność.</strong> Strona nie ma kont, reklam ani analityki; w przeglądarce zapisuje tylko wybór motywu.
+        Hosting (Cloudflare) przetwarza adres IP, aby dostarczyć stronę. Tekst do odsłuchu trafia do Google Cloud
+        lub do dostawcy głosu przeglądarki.</p></footer>
 
     <script>
         let bibliaMap = {};
