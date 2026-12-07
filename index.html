@@ -2,188 +2,192 @@
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="light dark">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#F7F5F0">
+    <script id="theme-init">try { if (localStorage.getItem("motyw") === "ciemny") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
     <title>351 proroctw mesjańskich — synopsa</title>
     <meta name="description" content="351 zapowiedzi Mesjasza ze Starego Testamentu i ich wypełnienie w Nowym, obok siebie.">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%238A2B1F'/%3E%3Cpath d='M7 9h7v14H7zM18 9h7v14h-7z' fill='%23FAF8F3'/%3E%3C/svg%3E">
     <style>
+        /* jasny domyślnie; ciemny tylko na życzenie (przycisk w nagłówku) */
         :root {
-            --paper: #FAF8F3; --ink: #1E1C19; --rubric: #8A2B1F;
-            --muted: #5C574E; --rule: #D9D3C5; --edge: #817A6C;
+            color-scheme: light;
+            --paper: #F7F5F0; --surface: #FFFFFF; --ink: #1E1C19; --rubric: #8A2B1F;
+            --muted: #5C574E; --rule: #E5E0D4; --edge: #817A6C; --tint: #F7ECE9;
             --serif: Cambria, Georgia, serif;
             --ui: system-ui, -apple-system, "Segoe UI", sans-serif;
-            --bar: 70px;
+            --bar: 64px;
+            --r-s: 8px; --r-m: 14px;
+            --lift: 0 1px 2px rgb(60 45 20 / .06), 0 4px 14px rgb(60 45 20 / .05);
             --motion-fast: 120ms; --motion-base: 200ms;
             --ease-standard: cubic-bezier(0.2, 0, 0, 1); --ease-decelerate: cubic-bezier(0, 0, 0, 1);
         }
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --paper: #171512; --ink: #E8E3D8; --rubric: #E58A74;
-                --muted: #ADA698; --rule: #3A362F; --edge: #7D766A;
-            }
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --paper: #151311; --surface: #201D19; --ink: #E8E3D8; --rubric: #EE9A85;
+            --muted: #B0A99B; --rule: #38342C; --edge: #7D766A; --tint: #382823;
+            --lift: none;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-padding-top: calc(var(--bar) + 8px); }
-        body { font: 1.125rem/1.55 var(--serif); background: var(--paper); color: var(--ink); overflow-wrap: break-word; }
+        html { scroll-padding-top: calc(var(--bar) + 8px); -webkit-text-size-adjust: 100%; }
+        body { font: 1.0625rem/1.55 var(--serif); background: var(--paper); color: var(--ink); overflow-wrap: break-word; accent-color: var(--rubric); caret-color: var(--rubric); }
         [hidden] { display: none !important; }
         a { color: var(--rubric); text-underline-offset: .2em; }
-        ::selection { background: var(--rubric); color: var(--paper); }
+        ::selection { background: var(--rubric); color: var(--surface); }
         :focus-visible { outline: 3px solid var(--rubric); outline-offset: 2px; }
-        .wrap { max-width: 72rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem); }
-        .skip { position: absolute; left: 1rem; top: -10rem; z-index: 3; background: var(--paper); padding: .6rem 1rem; }
+        .wrap { max-width: 72rem; margin: 0 auto; padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); }
+        .skip { position: absolute; left: 1rem; top: -10rem; z-index: 3; background: var(--surface); padding: .6rem 1rem; }
         .skip:focus { top: .5rem; }
         .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-        header { padding-top: 1.25rem; padding-bottom: .5rem; }
-        h1 { font-size: clamp(1.6rem, 4.5vw, 2.25rem); font-weight: 400; line-height: 1.15; letter-spacing: -.01em; }
-        header p { color: var(--muted); font-style: italic; }
 
-        input, select, button { font: 1rem var(--ui); color: var(--ink); background: var(--paper); min-height: 44px; border: 1px solid var(--edge); border-radius: 2px; padding: 0 .75rem; }
+        input, select, button { font: 1rem var(--ui); color: var(--ink); background: var(--surface); min-height: 44px; border: 1px solid var(--edge); border-radius: var(--r-s); padding: 0 .75rem; }
         button { cursor: pointer; }
-        .toolbar { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--ink); font-family: var(--ui); }
-        .toolbar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding-top: .6rem; padding-bottom: .6rem; }
-        #q { flex: 1 1 16rem; min-width: 0; }
-        .pref { display: flex; align-items: center; gap: .4rem; font-size: .875rem; }
-        #count { font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 6.5em; }
+
+        header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .25rem .75rem; padding-top: .75rem; padding-bottom: .1rem; }
+        h1 { font-size: clamp(1.4rem, 5.5vw, 2.25rem); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
+        header p { grid-column: 1 / -1; color: var(--muted); font-size: .875rem; }
+        #theme { font-size: .8125rem; border-color: var(--rule); border-radius: 999px; }
+        #theme[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+
+        .toolbar { position: sticky; top: 0; z-index: 2; background: var(--paper); font-family: var(--ui); }
+        .toolbar .wrap { display: flex; gap: .5rem; padding-top: .6rem; padding-bottom: .6rem; }
+        #q { flex: 1 1 auto; min-width: 0; box-shadow: var(--lift); }
+        #bookSelect { flex: 0 0 8.5rem; min-width: 0; box-shadow: var(--lift); }
 
         fieldset { border: 0; min-width: 0; }
-        .choice { position: relative; display: block; cursor: pointer; font-family: var(--ui); font-size: .9375rem; }
+        .choice { position: relative; display: block; cursor: pointer; font: .9375rem var(--ui); }
         .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; }
-        .choice span { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 44px; padding: 0 .65rem; }
+        .choice span { display: flex; align-items: center; justify-content: space-between; gap: .45rem; min-height: 44px; padding: 0 .75rem; border-radius: var(--r-s); }
         .choice small { font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
         .choice input:focus-visible + span { outline: 3px solid var(--rubric); outline-offset: -3px; }
-        .choice:hover span { text-decoration: underline; }
-        #categories { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--rule); padding: .25rem 0; }
-        #categories input:checked + span { box-shadow: inset 0 -3px var(--rubric); font-weight: 600; }
+        #categories { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; padding: .25rem 0; }
+        #categories::-webkit-scrollbar { display: none; }
+        #categories .choice { flex: none; }
+        #categories span { background: var(--surface); border: 1px solid var(--rule); border-radius: 999px; }
+        #categories input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+        #categories input:checked + span small { color: var(--surface); }
 
-        .layout { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 2.5rem; }
-        .book-select { display: flex; align-items: center; gap: .5rem; padding: .75rem 0; border-bottom: 1px solid var(--rule); font: .875rem var(--ui); }
-        .book-select select { flex: 1; min-width: 0; }
+        .status-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px; font: .875rem var(--ui); color: var(--muted); }
+        #count { font-variant-numeric: tabular-nums; }
+        #reset { border: 0; background: none; color: var(--rubric); text-decoration: underline; padding: 0 .25rem; }
+
+        .layout { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 2rem; }
         #books { display: none; }
-        #books .group { font: 600 .75rem var(--ui); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 1rem .65rem .25rem; }
-        #books input:checked + span { background: var(--ink); color: var(--paper); }
-        #books input:checked + span small { color: var(--paper); }
+        #books .group { font: 600 .8125rem var(--ui); color: var(--muted); padding: 1rem .75rem .25rem; }
+        #books span:hover { background: var(--tint); }
+        #books input:checked + span { background: var(--ink); color: var(--surface); }
+        #books input:checked + span small { color: var(--surface); }
         @media (min-width: 60rem) {
             .layout { grid-template-columns: 15rem minmax(0, 1fr); }
-            .book-select { display: none; }
-            #books { display: block; position: sticky; top: var(--bar); align-self: start; max-height: calc(100vh - var(--bar)); overflow-y: auto; padding: .5rem .25rem 2rem 0; }
+            #bookSelect { display: none; }
+            #books { display: block; position: sticky; top: var(--bar); align-self: start; max-height: calc(100vh - var(--bar)); overflow-y: auto; padding: 0 .25rem 2rem 0; }
+            #categories { flex-wrap: wrap; }
         }
 
-        .entry { padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
-        .meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font: .8125rem var(--ui); color: var(--muted); }
-        .copy { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: flex-end; }
-        h2 { font-size: 1.4rem; font-weight: 700; line-height: 1.25; }
-        .desc { max-width: 38em; margin-top: .25rem; }
-        .synopsis { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 1rem; }
-        .synopsis > div { border-top: 1px solid var(--rule); padding-top: .5rem; }
-        .synopsis h3 { font: 600 .75rem var(--ui); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-        .synopsis > div + div { margin-top: .75rem; }
-        @media (min-width: 40rem) {
-            .synopsis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-            .synopsis > div { padding-right: 1.25rem; }
-            .synopsis > div + div { margin-top: 0; padding: .5rem 0 0 1.25rem; border-left: 1px solid var(--rule); }
-        }
-        .ref { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1rem; }
-        .cite { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; font-size: 1.35rem; font-variant-numeric: lining-nums; }
-        .ref small, details { font: .8125rem var(--ui); color: var(--muted); }
-        summary { display: flex; align-items: center; gap: .3rem; min-height: 44px; min-width: 44px; cursor: pointer; }
-        summary::after { content: "+"; }
-        details[open] summary::after { content: "−"; }
-        details a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; margin-right: 1rem; }
-
-        /* numer jak rubryka; nić ST → NT na linii między kolumnami */
-        .num { color: var(--rubric); font-weight: 700; }
-        .copy { color: var(--muted); }
+        .entry { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-m); box-shadow: var(--lift); padding: 1rem 1rem .25rem; margin-bottom: .75rem; content-visibility: auto; contain-intrinsic-size: auto 17rem; }
+        .entry h2 { font-size: 1.25rem; line-height: 1.25; text-wrap: balance; }
+        .num { color: var(--rubric); font-variant-numeric: tabular-nums; }
+        .desc { max-width: 38em; margin-top: .25rem; color: var(--muted); }
+        .synopsis { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: .75rem; margin-top: .75rem; }
+        .synopsis h3 { font: 600 .75rem var(--ui); color: var(--muted); margin-bottom: .35rem; }
+        .synopsis > div + div { border-left: 1px solid var(--rule); padding-left: .75rem; }
+        .refs { display: flex; flex-wrap: wrap; gap: .4rem; }
+        .cite { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .75rem; border-radius: var(--r-s); background: var(--tint); font-size: 1.0625rem; font-weight: 700; text-decoration: none; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+        a.cite:hover { text-decoration: underline; }
+        a.cite:active { transform: scale(.97); }
+        .meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .5rem; font: .8125rem var(--ui); color: var(--muted); }
+        .copy { display: inline-flex; align-items: center; justify-content: flex-end; min-height: 44px; min-width: 44px; color: var(--muted); }
         .copy:hover, .copy:focus-visible { color: var(--rubric); }
         @media (min-width: 40rem) {
-            .synopsis > div + div { position: relative; }
-            .synopsis > div + div::before { content: "→"; position: absolute; left: -.75rem; top: 2.2rem; width: 1.5rem; text-align: center; background: var(--paper); color: var(--rubric); }
-        }
-        @media (max-width: 40rem) {
-            header p { display: none; }
-            #categories { flex-wrap: nowrap; overflow-x: auto; }
-            #categories .choice { flex: none; }
+            .entry { padding: 1.25rem 1.5rem .25rem; }
+            .synopsis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; }
+            .synopsis > div + div { padding-left: 1.25rem; }
         }
 
         /* ruch: tylko opacity i transform */
-        a, .choice span { transition: color var(--motion-fast) var(--ease-standard); }
-        details[open] > a { animation: rise var(--motion-base) var(--ease-decelerate) both; }
+        a, .choice span, button { transition: color var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-standard); }
         #entries.enter { animation: fade var(--motion-base) var(--ease-decelerate); }
-        @keyframes rise { from { opacity: 0; transform: translateY(-4px); } }
+        @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
         @keyframes fade { from { opacity: 0; } }
-        @media (prefers-reduced-motion: reduce) {
-            details[open] > a { animation-name: fade; }
-        }
 
         .state { padding: 2.5rem 0; }
+        .state button { margin-top: 1rem; }
 
-        /* dymek z cytatem */
-        #bubble { position: fixed; margin: 0; width: min(44rem, calc(100vw - 2rem)); max-height: min(75vh, 36rem); overflow-y: auto; padding: 1rem 1.25rem; background: var(--paper); color: var(--ink); border: 1px solid var(--edge); border-radius: 4px; box-shadow: 0 8px 24px rgb(0 0 0 / .18); }
+        /* dymek z cytatem: na telefonie arkusz od dołu, na szerokim ekranie przy odnośniku */
+        #bubble { position: fixed; margin: 0; width: min(44rem, calc(100vw - 2rem)); max-height: min(80vh, 40rem); overflow-y: auto; overscroll-behavior: contain; scroll-padding-top: 4rem; padding: 0 1.25rem 1rem; background: var(--surface); color: var(--ink); border: 1px solid var(--rule); border-radius: var(--r-m); box-shadow: 0 12px 40px rgb(30 22 10 / .22); }
         #bubble:popover-open { animation: rise var(--motion-base) var(--ease-decelerate); }
-        #bubble header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0; }
-        #bubble h2 { font-size: 1.2rem; }
+        #bubble::backdrop { background: rgb(30 22 10 / .35); }
+        #bubble header { position: sticky; top: 0; z-index: 1; background: var(--surface); border-bottom: 1px solid var(--rule); padding: .6rem 0; }
+        #bubble h2 { font-size: 1.3rem; }
+        .hint { font: .8125rem var(--ui); color: var(--muted); padding-top: .6rem; }
         .verse { margin-top: .75rem; }
-        .verse h3 { font: 600 .8125rem var(--ui); color: var(--rubric); }
-        .line { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: .5rem; align-items: baseline; padding: .35rem 0; border-top: 1px solid var(--rule); }
-        .tag { font: 600 .6875rem var(--ui); letter-spacing: .06em; color: var(--muted); }
-        .line p[lang="he"] { font: 1.4rem/1.7 "SBL Hebrew", "Times New Roman", serif; }
-        .word { all: unset; cursor: pointer; display: inline-block; min-height: 32px; padding: 0 .1rem; border-bottom: 1px dotted var(--rubric); }
-        .word:hover, .word[aria-expanded="true"] { background: var(--rule); }
+        .verse h3 { font: 700 .875rem var(--ui); color: var(--rubric); padding-bottom: .25rem; }
+        .line { display: grid; grid-template-columns: minmax(0, 1fr); gap: .15rem; padding: .6rem 0; border-top: 1px solid var(--rule); }
+        .tag { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 28px; font: 600 .75rem var(--ui); color: var(--muted); }
+        .line p[lang="he"] { font: 1.5rem/1.9 "SBL Hebrew", "Times New Roman", serif; }
+        .line p[lang="grc"] { line-height: 1.8; }
+        .word { all: unset; cursor: pointer; display: inline-block; padding: 0 .15rem; border-radius: 4px; text-decoration: underline dotted var(--rubric); text-underline-offset: .3em; }
+        .word:hover, .word[aria-expanded="true"] { background: var(--tint); }
         .word:focus-visible { outline: 2px solid var(--rubric); outline-offset: 1px; }
         .word.variant { color: var(--muted); }
-        .card { margin: .25rem 0 .5rem 3.5rem; padding: .75rem 1rem; border: 1px solid var(--edge); border-radius: 4px; font-size: .9375rem; }
-        .card h4 { font-size: 1.2rem; margin: 0; }
-        .note { font: .75rem/1.5 var(--ui); color: var(--muted); margin-top: .25rem; }
-        .speak { all: unset; display: block; cursor: pointer; min-height: 32px; min-width: 32px; font: .6875rem var(--ui); color: var(--rubric); text-decoration: underline; letter-spacing: 0; }
+        .speak { all: unset; display: inline-flex; align-items: center; gap: .35rem; cursor: pointer; min-height: 36px; padding: 0 .75rem; border-radius: 999px; background: var(--tint); font: 600 .75rem var(--ui); color: var(--rubric); }
+        .speak::before { content: ""; width: 14px; height: 14px; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9h4l5-4v14l-5-4H3zM16 8.5a4.5 4.5 0 0 1 0 7v-2a2.7 2.7 0 0 0 0-3zM16 4a8.5 8.5 0 0 1 0 16v-2a6.5 6.5 0 0 0 0-12z'/%3E%3C/svg%3E") center / contain no-repeat; }
         .speak:focus-visible { outline: 2px solid var(--rubric); }
-        h4 .speak { display: inline-block; vertical-align: middle; font-weight: 400; }
-        .card dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .25rem .75rem; margin: .5rem 0; }
-        .card dt { font: 600 .75rem var(--ui); color: var(--muted); padding-top: .2rem; }
-        .card dd { margin: 0; }
+        h4 .speak { vertical-align: middle; }
+        .card { margin: .25rem 0 .5rem; padding: .75rem 1rem; background: var(--paper); border-radius: var(--r-s); font-size: .9375rem; }
+        .card h4 { font-size: 1.25rem; margin: 0; }
+        .note { font: .75rem/1.5 var(--ui); color: var(--muted); margin-top: .25rem; }
+        .card dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: .15rem; margin: .5rem 0; }
+        .card dt { font: 600 .75rem var(--ui); color: var(--muted); padding-top: .4rem; }
         .card ol { margin: 0; padding-left: 1.1rem; }
-        .card summary { cursor: pointer; font: .8125rem var(--ui); min-height: 32px; }
+        .card ul { margin: 0; padding-left: 1.1rem; }
+        .card summary { cursor: pointer; font: .8125rem var(--ui); min-height: 36px; }
         .card .def { white-space: pre-line; font-size: .875rem; }
         .card small { color: var(--muted); font: .75rem var(--ui); }
-        @media (max-width: 40rem) { .card { margin-left: 0; } .card dl { grid-template-columns: 1fr; } }
-        .credit { margin-top: .75rem; border-top: 1px solid var(--rule); padding-top: .5rem; font: .8125rem/1.5 var(--ui); color: var(--muted); }
-        .credit a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 1rem; }
+        .credit { margin-top: .75rem; border-top: 1px solid var(--rule); padding-top: .75rem; font: .8125rem/1.5 var(--ui); color: var(--muted); }
+        .sources { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0; }
+        .sources a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .75rem; border: 1px solid var(--rule); border-radius: var(--r-s); text-decoration: none; }
+        .credit summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
         @media (max-width: 40rem) {
-            #bubble { inset: auto 0 0 0 !important; width: 100%; max-width: 100%; max-height: 70vh; border-radius: 12px 12px 0 0; }
+            #bubble { inset: auto 0 0 0 !important; width: 100%; max-width: 100%; max-height: 90vh; max-height: 90dvh; border-radius: 18px 18px 0 0; padding: 0 1rem max(1rem, env(safe-area-inset-bottom)); }
+            body:has(#bubble:popover-open) { overflow: hidden; }
         }
-        .state button { margin-top: 1rem; }
-        footer { font: .875rem/1.6 var(--ui); color: var(--muted); padding-top: 2rem; padding-bottom: 3rem; }
+        @media (min-width: 40rem) {
+            .card dl { grid-template-columns: max-content minmax(0, 1fr); gap: .25rem .75rem; }
+            .card dt { padding-top: .2rem; }
+        }
+        footer { font: .8125rem/1.6 var(--ui); color: var(--muted); padding-top: 1.5rem; padding-bottom: max(2rem, env(safe-area-inset-bottom)); }
+        @media (prefers-reduced-motion: reduce) {
+            #bubble:popover-open { animation-name: fade; }
+        }
     </style>
 </head>
 <body>
     <a class="skip" href="#lista">Przejdź do listy proroctw</a>
     <header class="wrap">
         <h1>351 proroctw mesjańskich</h1>
-        <p>Zapowiedź w Starym Testamencie i jej wypełnienie w Nowym, obok siebie.</p>
+        <button type="button" id="theme" aria-pressed="false" aria-label="Ciemny tryb">Ciemny</button>
+        <p>Dotknij odnośnika, by porównać przekłady.</p>
     </header>
 
     <div class="toolbar" id="toolbar" role="search">
         <div class="wrap">
             <label class="sr" for="q">Szukaj w tytułach, opisach i odnośnikach</label>
-            <input type="search" id="q" placeholder="Szukaj: słowo lub siglum, np. Iz 53" autocomplete="off">
-            <label class="pref">Przekład
-                <select id="pref">
-                    <option value="deon">Deon</option>
-                    <option value="pawel">Św. Paweł</option>
-                    <option value="vulgata">Wulgata</option>
-                    <option value="eng">ENG</option>
-                </select>
-            </label>
-            <p id="count" role="status" aria-live="polite"></p>
-            <button type="button" id="reset" hidden>Wyczyść filtry</button>
+            <input type="search" id="q" placeholder="Szukaj, np. Iz 53" autocomplete="off" enterkeyhint="search">
+            <label class="sr" for="bookSelect">Księga Starego Testamentu</label>
+            <select id="bookSelect"></select>
         </div>
     </div>
 
     <div class="wrap">
         <fieldset><legend class="sr">Kategoria</legend><div id="categories"></div></fieldset>
+        <div class="status-row">
+            <p id="count" role="status" aria-live="polite"></p>
+            <button type="button" id="reset" hidden>Wyczyść filtry</button>
+        </div>
         <div class="layout">
             <fieldset id="books"><legend class="sr">Księga Starego Testamentu</legend></fieldset>
             <main id="lista" tabindex="-1">
-                <label class="book-select">Księga <select id="bookSelect"></select></label>
                 <p class="state" id="status" role="alert">Wczytywanie proroctw…</p>
                 <div id="entries"></div>
                 <div class="state" id="empty" hidden>
@@ -197,7 +201,7 @@
     <div id="bubble" popover aria-labelledby="bubbleTitle">
         <header><h2 id="bubbleTitle"></h2><button type="button" popovertarget="bubble" popovertargetaction="hide">Zamknij</button></header>
         <div id="bubbleBody" aria-live="polite"></div>
-        <p class="credit" id="bubbleCredit"></p>
+        <div class="credit" id="bubbleCredit"></div>
     </div>
 
     <footer class="wrap">Zestawienie odnośników według listy
@@ -446,7 +450,6 @@
 
         let entries = [];
         const state = { category: "", book: "", q: "" };
-        let pref = "deon";
 
         const $ = id => document.getElementById(id);
 
@@ -622,6 +625,14 @@
             }).map(([, note]) => note);
         }
 
+        // STEPBible oznacza te hebrajskie przyimki i przysłówki (między, jeszcze, bardzo…) kodem liczebnika
+        const NOT_NUMERALS = new Set(["H0310A", "H0996G", "H1107", "H1157", "H2962", "H3426", "H3966", "H5048", "H5750"]);
+
+        function grammarText(data, code, gram) {
+            const text = data.g[gram] || gram.slice(1);
+            return NOT_NUMERALS.has(code) ? text.replace("liczebnik główny", "przyimek lub przysłówek") : text;
+        }
+
         function wordCard(word, data, lex) {
             const [surface, translit, code, gram, herePl, hereEn, variant, flag, lemma] = word;
             const entry = lex[code];
@@ -638,7 +649,7 @@
             } else if (lemma) {
                 row("hasło", original(lemma), el("small", {}, " (brak w słowniku)"));
             }
-            const description = data.g[gram] || gram.slice(1);
+            const description = grammarText(data, code, gram);
             const notes = formNotes(code[0] === "H" ? "H" : "G", description);
             row("gramatyka", description, ...notes.map(note => el("p", { className: "note" }, note)));
             if (variant) row("warianty", variant);
@@ -660,6 +671,8 @@
                 el("small", {}, "Znaczenia, budowa i niuanse to opracowanie maszynowe na podstawie słownika STEP Bible (CC BY 4.0); sprawdzaj z hasłem angielskim."));
         }
 
+        const LABELS = { BT: "Biblia Tysiąclecia", VUL: "Wulgata (łacina)", ENG: "Angielski", HEBR: "Hebrajski", GR: "Greka", LXX: "Septuaginta (greka)" };
+
         // linia oryginału: każde słowo otwiera kartę ze znaczeniami
         function originalLine(ref, n, data, septuagint) {
             const found = data?.v[`${ref.bookCode} ${ref.chapter},${n}`];
@@ -669,9 +682,9 @@
             const tag = septuagint ? "LXX" : hebrew ? "HEBR" : "GR";
             const text = el("p", { lang: hebrew ? "he" : "grc", dir: hebrew ? "rtl" : "ltr" });
             if (septuagint && !words.length) text.append("— brak w tym wydaniu Septuaginty");
-            const holder = el("div", {}, el("div", { className: "line" }, el("span", { className: "tag" }, tag,
+            const holder = el("div", {}, el("div", { className: "line" }, el("span", { className: "tag" }, LABELS[tag],
                 listenButton(recordingPath(septuagint ? "lxx" : hebrew ? "hbr" : "gr", ref, n),
-                    words.map(w => w[0]).join(" "), hebrew ? "he" : "grc", tag)), text));
+                    words.map(w => w[0]).join(" "), hebrew ? "he" : "grc", LABELS[tag])), text));
             if (septuagint && words.length) {
                 const lxxNumber = found.ref !== `${ref.chapter},${n}` ? `w Septuagincie to werset ${found.ref}. ` : "";
                 const gap = data.incomplete.includes(`${ref.bookCode} ${ref.chapter},${n}`) ? "Tekst w źródle jest tu niepełny." : "";
@@ -741,10 +754,14 @@
             $("bubbleTitle").textContent = ref.label;
             body.replaceChildren(el("p", {}, "Wczytywanie ze źródeł…"));
             $("bubbleCredit").replaceChildren(
-                "Kliknij słowo hebrajskie lub greckie, aby zobaczyć znaczenia. BT: Biblia Tysiąclecia, © Pallottinum, za biblia.deon.pl. VUL, ENG (NIV © Biblica) za biblegateway.com. HEBR, GR: STEP Bible, CC BY 4.0. LXX: Septuaginta wyd. H.B. Swete’a, transkrypcja First1KGreek, analiza QuantForge, CC BY-SA 4.0. Otwórz u źródła: ",
-                ...Object.keys(TRANSLATIONS).filter(key => links[key]).map(key => external(links[key], TRANSLATIONS[key])),
-                vaticanusLink(ref) || "");
+                "Otwórz u źródła:",
+                el("div", { className: "sources" },
+                    ...Object.keys(TRANSLATIONS).filter(key => links[key]).map(key => external(links[key], TRANSLATIONS[key])),
+                    vaticanusLink(ref) || ""),
+                el("details", {}, el("summary", {}, "Źródła i licencje"), el("p", {},
+                    "Biblia Tysiąclecia, © Pallottinum, za biblia.deon.pl. Wulgata i angielski (NIV © Biblica) za biblegateway.com. Hebrajski i greka: STEP Bible, CC BY 4.0. Septuaginta wyd. H.B. Swete’a, transkrypcja First1KGreek, analiza QuantForge, CC BY-SA 4.0.")));
             bubble.showPopover();
+            bubble.scrollTop = 0;
             place(bubble, anchor);
 
             const { numbers, rows, polish: polishQuery, all } = passageQueries(ref);
@@ -755,9 +772,10 @@
             recordings = new Set(await loadOnce("audio/index.json").catch(() => []));
             if (request !== bubbleRequest) return;
             const line = (tag, text, lang, path) => el("div", { className: "line" },
-                el("span", { className: "tag" }, tag, listenButton(path, text, lang, tag)),
+                el("span", { className: "tag" }, LABELS[tag], listenButton(path, text, lang, LABELS[tag])),
                 el("p", { lang }, text || "—"));
-            body.replaceChildren(...numbers.map((n, i) => el("section", { className: "verse" },
+            body.replaceChildren(el("p", { className: "hint" }, "Dotknij podkreślonego słowa w oryginale, aby zobaczyć jego znaczenia."),
+                ...numbers.map((n, i) => el("section", { className: "verse" },
                 el("h3", {}, `${ref.chapter},${n}`),
                 line("BT", bt.value?.filter(v => v.n === n).map(v => v.text.replace(/\n/g, " ")).join(" "), "pl"),
                 ...rows.map((row, r) => line(row.tag, others[r].value?.find(v => v.key === row.keys[i])?.text, row.lang,
@@ -786,25 +804,16 @@
 
         function renderRef(ref) {
             const links = linksFor(ref);
-            const available = Object.keys(TRANSLATIONS).filter(key => links[key]);
-            if (!available.length) return el("div", { className: "ref" }, el("span", { className: "cite" }, ref.label));
-            const main = available.includes(pref) ? pref : available[0];
-            const cite = external(links[main], ref.label, { className: "cite", title: `Czytaj fragment; Ctrl+klik: ${TRANSLATIONS[main]}` });
+            const first = Object.keys(TRANSLATIONS).find(key => links[key]);
+            if (!first) return el("span", { className: "cite" }, ref.label);
+            const cite = external(links[first], ref.label, { className: "cite" });
             cite.addEventListener("click", e => {
                 // zwykłe kliknięcie otwiera dymek, z modyfikatorem działa jak zwykły link
                 if (e.ctrlKey || e.metaKey || e.shiftKey || !HTMLElement.prototype.showPopover) return;
                 e.preventDefault();
                 openBubble(ref, links, cite);
             });
-            const row = el("div", { className: "ref" }, cite);
-            if (main !== pref) row.append(el("small", {}, TRANSLATIONS[main]));
-            const others = available.filter(key => key !== main);
-            if (others.length) {
-                row.append(el("details", {},
-                    el("summary", {}, "przekłady", el("span", { className: "sr" }, ` dla ${ref.label}`)),
-                    ...others.map(key => external(links[key], TRANSLATIONS[key]))));
-            }
-            return row;
+            return cite;
         }
 
         function renderEntry(p) {
@@ -813,12 +822,12 @@
             copy.setAttribute("aria-label", `Kopiuj link do proroctwa ${p.id}`);
             copy.addEventListener("click", () => copyLink(p.id, copy));
             return el("article", { className: "entry", id: `p-${p.id}`, tabIndex: -1 },
-                el("div", { className: "meta" }, el("span", {}, el("span", { className: "num" }, String(p.id)), ` · ${p.category}`), copy),
-                el("h2", {}, p.title),
+                el("h2", {}, el("span", { className: "num" }, `${p.id}.`), ` ${p.title}`),
                 el("p", { className: "desc" }, p.description),
                 el("div", { className: "synopsis" },
-                    el("div", {}, el("h3", {}, "Stary Testament"), renderRef(st)),
-                    el("div", {}, el("h3", {}, "Nowy Testament"), ...nt.map(renderRef))));
+                    el("div", {}, el("h3", {}, "Stary Testament"), el("div", { className: "refs" }, renderRef(st))),
+                    el("div", {}, el("h3", {}, "Nowy Testament"), el("div", { className: "refs" }, ...nt.map(renderRef)))),
+                el("div", { className: "meta" }, el("span", {}, p.category), copy));
         }
 
         // odnośnik działa też bez schowka: kliknięcie i tak ustawia #p-<id> w pasku adresu
@@ -847,7 +856,7 @@
                 ...CATEGORIES.map(c => choice("category", c, c, count("category", c))));
 
             $("books").append(choice("book", "", "Wszystkie księgi", entries.length));
-            $("bookSelect").append(new Option(`Wszystkie księgi (${entries.length})`, ""));
+            $("bookSelect").append(new Option(`Księgi (${entries.length})`, ""));
             for (const [group, codes] of BOOK_GROUPS) {
                 const present = codes.filter(code => count("code", code));
                 if (!present.length) continue;
@@ -891,7 +900,7 @@
             for (const option of $("bookSelect").options) {
                 option.text = option.text.replace(/\(\d+\)$/, `(${byBook[option.value] || 0})`);
             }
-            $("count").textContent = `${shown} z ${entries.length}`;
+            $("count").textContent = shown === entries.length ? `${shown} proroctw` : `${shown} z ${entries.length} proroctw`;
             $("empty").hidden = shown > 0;
             $("reset").hidden = !(state.category || state.book || state.q);
         }
@@ -961,10 +970,15 @@
         async function loadData() {
             window.speechSynthesis?.getVoices(); // głosy internetowe dochodzą z opóźnieniem
             trackToolbarHeight();
-            // localStorage rzuca wyjątek, gdy przeglądarka blokuje dane witryn
-            try { pref = localStorage.getItem("przeklad") || pref; } catch (e) {}
-            if (!Object.hasOwn(TRANSLATIONS, pref)) pref = "deon";
-            $("pref").value = pref;
+            const theme = $("theme"), root = document.documentElement;
+            theme.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+            theme.addEventListener("click", () => {
+                const dark = root.dataset.theme !== "dark";
+                root.dataset.theme = dark ? "dark" : "";
+                theme.setAttribute("aria-pressed", String(dark));
+                // localStorage rzuca wyjątek, gdy przeglądarka blokuje dane witryn
+                try { localStorage.setItem("motyw", dark ? "ciemny" : "jasny"); } catch (e) {}
+            });
 
             try {
                 bibliaMap = await loadJSON("biblia_map.json");
@@ -992,11 +1006,6 @@
             }
             $("reset").addEventListener("click", reset);
             $("emptyReset").addEventListener("click", reset);
-            $("pref").addEventListener("change", e => {
-                pref = e.target.value;
-                try { localStorage.setItem("przeklad", pref); } catch (err) {}
-                renderAll();
-            });
             addEventListener("hashchange", goToHash);
             goToHash();
         }

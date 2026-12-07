@@ -4,7 +4,7 @@ const fs = require('fs');
 const read = f => fs.readFileSync(`${__dirname}/${f}`, 'utf8');
 const src = read('index.html').split('<script>')[1].split('</script>')[0];
 const app = new Function('document', src +
-    '; return { parseReference, getDeonLink, passage, toVulgate, toEnglish, recordingPath, setMap: m => bibliaMap = m };')({ addEventListener() {} });
+    '; return { parseReference, getDeonLink, passage, toVulgate, toEnglish, recordingPath, grammarText, setMap: m => bibliaMap = m };')({ addEventListener() {} });
 app.setMap(JSON.parse(read('biblia_map.json')));
 const data = JSON.parse(read('proroctwa1.json'));
 
@@ -55,4 +55,7 @@ assert.strictEqual(app.recordingPath('vul', { bookCode: '1 J', chapter: 3 }, 8),
 // lista dozwolonych zapytań pośrednika musi odpowiadać danym
 const generated = require('child_process').execFileSync(process.execPath, ['reader/build.mjs'], { cwd: __dirname, encoding: 'utf8' });
 assert(generated.includes('dist/ gotowy'));
+const gram = { g: { x: 'liczebnik główny, r. męski' } };
+assert.strictEqual(app.grammarText(gram, 'H0996G', 'x'), 'przyimek lub przysłówek, r. męski');
+assert.strictEqual(app.grammarText(gram, 'H8147', 'x'), 'liczebnik główny, r. męski');
 console.log(`OK: ${data.length} wpisów`);
