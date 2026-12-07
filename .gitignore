@@ -2,3 +2,5 @@ dist/
 .wrangler/
 audio/
 reader/dozwolone.json
+.env*
+.dev.vars*

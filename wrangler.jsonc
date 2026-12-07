@@ -5,6 +5,8 @@
   "account_id": "6173a8b5ebafa46309a461175a6e96ac",
   "workers_dev": false,
   "build": { "command": "node reader/build.mjs" },
-  "assets": { "directory": "dist", "binding": "ASSETS", "run_worker_first": ["/fragment"] },
+  "assets": { "directory": "dist", "binding": "ASSETS", "run_worker_first": ["/fragment", "/tts"] },
+  "durable_objects": { "bindings": [{ "name": "LICZNIK", "class_name": "Licznik" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Licznik"] }],
   "routes": [{ "pattern": "pismo.lewandowski.studio", "custom_domain": true }]
 }

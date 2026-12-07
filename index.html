@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#F7F5F0">
+    <meta name="robots" content="noindex, noarchive">
     <script id="theme-init">try { if (localStorage.getItem("motyw") === "ciemny") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
     <title>351 proroctw mesjańskich — synopsa</title>
     <meta name="description" content="351 zapowiedzi Mesjasza ze Starego Testamentu i ich wypełnienie w Nowym, obok siebie.">
@@ -46,8 +47,9 @@
         header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .25rem .75rem; padding-top: .75rem; padding-bottom: .1rem; }
         h1 { font-size: clamp(1.4rem, 5.5vw, 2.25rem); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
         header p { grid-column: 1 / -1; color: var(--muted); font-size: .875rem; }
-        #theme { font-size: .8125rem; border-color: var(--rule); border-radius: 999px; }
-        #theme[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+        #theme { display: inline-flex; align-items: center; gap: .4rem; font-size: .8125rem; border-color: var(--rule); border-radius: 999px; }
+        #theme::before { content: ""; width: 16px; height: 16px; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z'/%3E%3C/svg%3E") center / contain no-repeat; }
+        :root[data-theme="dark"] #theme::before { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4.5'/%3E%3Cpath d='M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5'/%3E%3C/svg%3E"); }
 
         .toolbar { position: sticky; top: 0; z-index: 2; background: var(--paper); font-family: var(--ui); }
         .toolbar .wrap { display: flex; gap: .5rem; padding-top: .6rem; padding-bottom: .6rem; }
@@ -133,6 +135,7 @@
         .speak { all: unset; display: inline-flex; align-items: center; gap: .35rem; cursor: pointer; min-height: 36px; padding: 0 .75rem; border-radius: 999px; background: var(--tint); font: 600 .75rem var(--ui); color: var(--rubric); }
         .speak::before { content: ""; width: 14px; height: 14px; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9h4l5-4v14l-5-4H3zM16 8.5a4.5 4.5 0 0 1 0 7v-2a2.7 2.7 0 0 0 0-3zM16 4a8.5 8.5 0 0 1 0 16v-2a6.5 6.5 0 0 0 0-12z'/%3E%3C/svg%3E") center / contain no-repeat; }
         .speak:focus-visible { outline: 2px solid var(--rubric); }
+        .speak[aria-busy="true"] { opacity: .55; }
         h4 .speak { vertical-align: middle; }
         .card { margin: .25rem 0 .5rem; padding: .75rem 1rem; background: var(--paper); border-radius: var(--r-s); font-size: .9375rem; }
         .card h4 { font-size: 1.25rem; margin: 0; }
@@ -166,8 +169,9 @@
     <a class="skip" href="#lista">Przejdź do listy proroctw</a>
     <header class="wrap">
         <h1>351 proroctw mesjańskich</h1>
-        <button type="button" id="theme" aria-pressed="false" aria-label="Ciemny tryb">Ciemny</button>
+        <button type="button" id="theme" aria-label="Włącz ciemny motyw">Ciemny</button>
         <p>Dotknij odnośnika, by porównać przekłady.</p>
+        <p><small>Wersja hobbystyczna (Proof of Concept), niekomercyjna. <a href="#prawa">Prawa i prywatność</a></small></p>
     </header>
 
     <div class="toolbar" id="toolbar" role="search">
@@ -216,7 +220,13 @@
         <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>
         (plik septuaginta.json na tej samej licencji).
         Fragmenty Biblii Tysiąclecia (© Pallottinum) i NIV (© Biblica) przytaczane są w celach edukacyjnych,
-        tylko w zakresie cytowanych wersetów; pełne prawa należą do wydawców.</footer>
+        tylko w zakresie cytowanych wersetów; pełne prawa należą do wydawców.
+        <p id="prawa"><strong>Proof of Concept.</strong> Prywatny, niekomercyjny eksperyment: bez reklam, opłat i kont,
+        bez gwarancji poprawności i dostępności. Nie jest powiązany z wydawcami ani przez nich zatwierdzony.
+        Właściciel praw może zażądać usunięcia materiału: <a href="https://github.com/o2eric/PropheciesPL/issues" target="_blank" rel="noopener">zgłoszenie na GitHubie</a>.</p>
+        <p><strong>Prywatność.</strong> Strona nie ma kont, reklam ani analityki; w przeglądarce zapisuje tylko wybór motywu.
+        Hosting (Cloudflare) przetwarza adres IP, aby dostarczyć stronę. Tekst do odsłuchu trafia do Google Cloud
+        lub do dostawcy głosu przeglądarki.</p></footer>
 
     <script>
         let bibliaMap = {};
@@ -574,26 +584,41 @@
             if (synth?.speaking || synth?.pending) synth.cancel();
         }
 
-        function listenButton(path, text, lang, label) {
-            if (!recordings.has(path)) return speakButton(text, lang, label);
-            const button = el("button", { type: "button", className: "speak" }, "słuchaj");
-            button.setAttribute("aria-label", `Odtwórz nagranie: ${label}`);
-            button.addEventListener("click", () => {
-                stopAudio();
-                player = new Audio(`audio/${path}`);
-                player.play().catch(() => announceAudioError(button));
-            });
-            return button;
+        // lektor w chmurze (reader/tts.js); włączony, gdy serwis ma klucz
+        let cloudVoice = false;
+
+        // przekłady pobierane na żywo wolno czytać tylko z podpisem z /fragment, oryginały bez
+        function cloudURL(text, lang, sig) {
+            if (!cloudVoice || !text || (!sig && lang !== "he" && lang !== "grc")) return "";
+            return `tts?${new URLSearchParams(sig ? { lang, text, sig } : { lang, text })}`;
         }
 
-        function announceAudioError(button) {
-            button.replaceChildren("błąd nagrania");
+        // kolejność: gotowe nagranie, lektor w chmurze, lektor przeglądarki
+        function listenButton(path, text, lang, label, sig) {
+            const url = recordings.has(path) ? `audio/${path}` : cloudURL(text, lang, sig);
+            if (!url) return speakButton(text, lang, label);
+            const button = el("button", { type: "button", className: "speak" }, "słuchaj");
+            button.setAttribute("aria-label", `Posłuchaj: ${label}`);
+            button.addEventListener("click", () => {
+                stopAudio();
+                player = new Audio(url); // play() w tej samej obsłudze kliknięcia, inaczej iOS blokuje
+                button.setAttribute("aria-busy", "true");
+                player.play()
+                    .catch(e => {
+                        if (e.name === "AbortError") return; // przerwane kolejnym odsłuchem
+                        // np. wyczerpany limit: zostaje lektor przeglądarki, jeśli ma ten język
+                        button.replaceWith(speakButton(text, lang, label) || el("span", { className: "note" }, "odsłuch niedostępny"));
+                    })
+                    .finally(() => button.removeAttribute("aria-busy"));
+            });
+            return button;
         }
 
         // przycisk pojawia się tylko wtedy, gdy urządzenie ma głos w danym języku
         function speakButton(text, lang, label) {
             if (!text || !canSpeak(lang)) return "";
             const button = el("button", { type: "button", className: "speak" }, "czytaj");
+            button.dataset.synth = "1";
             button.setAttribute("aria-label", `Czytaj na głos: ${label}`);
             button.addEventListener("click", () => {
                 stopAudio();
@@ -682,7 +707,7 @@
             }
             return el("div", { className: "card" },
                 el("h4", {}, original(surface), ` ${(translit || "").toLowerCase()} `,
-                    speakButton(surface, hebrew ? "he" : "grc", surface)),
+                    listenButton("", surface, hebrew ? "he" : "grc", surface)),
                 el("dl", {}, ...rows),
                 entry ? el("details", {}, el("summary", {}, "Pełne hasło po angielsku"), el("p", { className: "def", lang: "en" }, entry.def)) : "",
                 el("small", {}, "Znaczenia, budowa i niuanse to opracowanie maszynowe na podstawie słownika STEP Bible (CC BY 4.0); sprawdzaj z hasłem angielskim."));
@@ -738,7 +763,8 @@
         }
 
         async function fetchVerses(query) {
-            const response = await fetch(`${READER_URL}?${new URLSearchParams(query)}`);
+            // no-cache: kopia w przeglądarce może nie mieć podpisu dla lektora (albo mieć go ze starego klucza)
+            const response = await fetch(`${READER_URL}?${new URLSearchParams(query)}`, { cache: "no-cache" });
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             return (await response.json()).verses;
         }
@@ -787,16 +813,21 @@
             if (request !== bubbleRequest) return; // w międzyczasie otwarto inny odnośnik
 
             recordings = new Set(await loadOnce("audio/index.json").catch(() => []));
+            cloudVoice = (await loadOnce("tts?status").catch(() => ({}))).ok === true;
+            if (cloudVoice) $("bubbleCredit").querySelector("details p").textContent += " Głos: syntetyczny, Google Cloud Text-to-Speech; czytany tekst trafia do Google.";
             if (request !== bubbleRequest) return;
-            const line = (tag, text, lang, path) => el("div", { className: "line" },
-                el("span", { className: "tag" }, LABELS[tag], listenButton(path, text, lang, LABELS[tag])),
+            const line = (tag, text, lang, path, sig) => el("div", { className: "line" },
+                el("span", { className: "tag" }, LABELS[tag], listenButton(path, text, lang, LABELS[tag], sig)),
                 el("p", { lang }, text || "—"));
             body.replaceChildren(el("p", { className: "hint" }, "Dotknij podkreślonego słowa w oryginale, aby zobaczyć jego znaczenia."),
                 ...numbers.map((n, i) => el("section", { className: "verse" },
                 el("h3", {}, `${ref.chapter},${n}`),
-                line("BT", bt.value?.filter(v => v.n === n).map(v => v.text.replace(/\n/g, " ")).join(" "), "pl"),
-                ...rows.map((row, r) => line(row.tag, others[r].value?.find(v => v.key === row.keys[i])?.text, row.lang,
-                    recordingPath(row.tag.toLowerCase(), ref, n))),
+                line("BT", bt.value?.filter(v => v.n === n).map(v => v.text.replace(/\n/g, " ")).join(" "), "pl", "",
+                    bt.value?.find(v => v.n === n)?.sig),
+                ...rows.map((row, r) => {
+                    const verse = others[r].value?.find(v => v.key === row.keys[i]);
+                    return line(row.tag, verse?.text, row.lang, recordingPath(row.tag.toLowerCase(), ref, n), verse?.sig);
+                }),
                 originalLine(ref, n, words.value) || "",
                 originalLine(ref, n, lxx.value, true) || "")));
 
@@ -810,7 +841,7 @@
                         ? "Dodasz go w Ustawieniach, w Dostępności, w opcjach czytania na głos."
                         : "Wszystkie języki czyta Microsoft Edge.")));
             }
-            if (isIOS() && body.querySelector(".speak")) {
+            if (isIOS() && body.querySelector(".speak[data-synth]")) {
                 body.prepend(el("p", { className: "hint" }, "Na iPhonie i iPadzie wyłącz tryb cichy, inaczej nie usłyszysz lektora."));
             }
             place(bubble, anchor);
@@ -993,11 +1024,17 @@
             window.speechSynthesis?.getVoices(); // głosy internetowe dochodzą z opóźnieniem
             trackToolbarHeight();
             const theme = $("theme"), root = document.documentElement;
-            theme.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+            // przycisk nazywa to, co włączy; kolor paska przeglądarki idzie za motywem
+            const paint = dark => {
+                root.dataset.theme = dark ? "dark" : "";
+                theme.textContent = dark ? "Jasny" : "Ciemny";
+                theme.setAttribute("aria-label", `Włącz ${dark ? "jasny" : "ciemny"} motyw`);
+                document.querySelector('meta[name="theme-color"]').content = dark ? "#151311" : "#F7F5F0";
+            };
+            paint(root.dataset.theme === "dark");
             theme.addEventListener("click", () => {
                 const dark = root.dataset.theme !== "dark";
-                root.dataset.theme = dark ? "dark" : "";
-                theme.setAttribute("aria-pressed", String(dark));
+                paint(dark);
                 // localStorage rzuca wyjątek, gdy przeglądarka blokuje dane witryn
                 try { localStorage.setItem("motyw", dark ? "ciemny" : "jasny"); } catch (e) {}
             });

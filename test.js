@@ -55,6 +55,8 @@ assert.strictEqual(app.recordingPath('vul', { bookCode: '1 J', chapter: 3 }, 8),
 // lista dozwolonych zapytań pośrednika musi odpowiadać danym
 const generated = require('child_process').execFileSync(process.execPath, ['reader/build.mjs'], { cwd: __dirname, encoding: 'utf8' });
 assert(generated.includes('dist/ gotowy'));
+const cloud = require('child_process').execFileSync(process.execPath, ['reader/tts.test.mjs'], { cwd: __dirname, encoding: 'utf8' });
+assert(cloud.includes('lektor w chmurze OK'));
 const gram = { g: { x: 'liczebnik główny, r. męski' } };
 assert.strictEqual(app.grammarText(gram, 'H0996G', 'x'), 'przyimek lub przysłówek, r. męski');
 assert.strictEqual(app.grammarText(gram, 'H8147', 'x'), 'liczebnik główny, r. męski');
