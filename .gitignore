@@ -1,0 +1,4 @@
+dist/
+.wrangler/
+audio/
+reader/dozwolone.json
