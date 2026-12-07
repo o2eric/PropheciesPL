@@ -755,7 +755,8 @@
         }
 
         async function fetchVerses(query) {
-            const response = await fetch(`${READER_URL}?${new URLSearchParams(query)}`);
+            // no-cache: kopia w przeglądarce może nie mieć podpisu dla lektora (albo mieć go ze starego klucza)
+            const response = await fetch(`${READER_URL}?${new URLSearchParams(query)}`, { cache: "no-cache" });
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             return (await response.json()).verses;
         }
