@@ -530,13 +530,24 @@
         // Lektor przeglądarki (Web Speech API). Łacinę czyta głos włoski (wymowa kościelna),
         // grekę i hebrajski głosy współczesne, więc to nie jest wymowa starożytna.
         const SPEECH_LANG = { pl: "pl", la: "it", en: "en", grc: "el", he: "he" };
+        const SPEECH_TAG = { pl: "pl-PL", la: "it-IT", en: "en-US", grc: "el-GR", he: "he-IL" };
 
         function voiceFor(lang) {
             const prefix = SPEECH_LANG[lang];
             const voices = (window.speechSynthesis?.getVoices() || []).filter(v =>
                 v.lang.toLowerCase().startsWith(prefix) || (prefix === "he" && v.lang.toLowerCase().startsWith("iw")));
-            return voices.find(v => /natural|enhanced|premium/i.test(v.name)) || voices[0];
+            // na urządzeniach Apple pierwszy na liście bywa głos „żartobliwy” lub syntetyczny Eloquence
+            const rank = v => /natural|enhanced|premium/i.test(`${v.name} ${v.voiceURI}`) ? 0 : /eloquence|speech\.synthesis/i.test(v.voiceURI) ? 2 : 1;
+            return voices.sort((a, b) => rank(a) - rank(b))[0];
         }
+
+        // pusta lista znaczy, że przeglądarka (np. Safari na iOS) jeszcze jej nie podała; wtedy wystarczy sam język
+        function canSpeak(lang) {
+            const synth = window.speechSynthesis;
+            return !!synth && (!synth.getVoices().length || !!voiceFor(lang));
+        }
+
+        const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
         // Tekst dla lektora: bez znaków kantylacji i nawiasów redakcyjnych; grekę politoniczną
         // współczesny głos czyta lepiej w zapisie z jednym akcentem
@@ -552,12 +563,15 @@
         // Gotowe nagrania z folderu audio/ (spis w audio/index.json) mają pierwszeństwo przed lektorem
         let recordings = new Set();
         let player = null;
+        let utterance = null; // referencja chroni przed zwolnieniem w trakcie czytania
 
         const recordingPath = (layer, ref, n) => `${layer}/${`${ref.bookCode}_${ref.chapter}_${n}`.replace(/ /g, "_")}.mp3`;
 
         function stopAudio() {
             player?.pause();
-            window.speechSynthesis?.cancel();
+            const synth = window.speechSynthesis;
+            // cancel() „na pusto” potrafi w Safari połknąć następną wypowiedź
+            if (synth?.speaking || synth?.pending) synth.cancel();
         }
 
         function listenButton(path, text, lang, label) {
@@ -578,15 +592,18 @@
 
         // przycisk pojawia się tylko wtedy, gdy urządzenie ma głos w danym języku
         function speakButton(text, lang, label) {
-            if (!text || !voiceFor(lang)) return "";
+            if (!text || !canSpeak(lang)) return "";
             const button = el("button", { type: "button", className: "speak" }, "czytaj");
             button.setAttribute("aria-label", `Czytaj na głos: ${label}`);
             button.addEventListener("click", () => {
                 stopAudio();
-                const utterance = new SpeechSynthesisUtterance(spoken(text, lang));
-                utterance.voice = voiceFor(lang);
-                utterance.lang = utterance.voice.lang;
+                const voice = voiceFor(lang);
+                utterance = new SpeechSynthesisUtterance(spoken(text, lang));
+                if (voice) utterance.voice = voice;
+                utterance.lang = voice?.lang || SPEECH_TAG[lang];
                 utterance.rate = lang === "pl" ? 1 : .85;
+                utterance.onerror = e => { if (!/interrupted|canceled/.test(e.error)) button.replaceChildren("błąd lektora"); };
+                speechSynthesis.resume();
                 speechSynthesis.speak(utterance);
             });
             return button;
@@ -789,7 +806,12 @@
                 .map(row => row.querySelector(".tag").firstChild.textContent))];
             if (silent.length) {
                 body.append(el("p", { className: "note" },
-                    `Brak głosu w tej przeglądarce dla: ${silent.join(", ")}. Wszystkie języki czyta Microsoft Edge.`));
+                    `Brak głosu w tej przeglądarce dla: ${silent.join(", ")}. ` + (isIOS()
+                        ? "Dodasz go w Ustawieniach, w Dostępności, w opcjach czytania na głos."
+                        : "Wszystkie języki czyta Microsoft Edge.")));
+            }
+            if (isIOS() && body.querySelector(".speak")) {
+                body.prepend(el("p", { className: "hint" }, "Na iPhonie i iPadzie wyłącz tryb cichy, inaczej nie usłyszysz lektora."));
             }
             place(bubble, anchor);
         }

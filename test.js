@@ -4,7 +4,7 @@ const fs = require('fs');
 const read = f => fs.readFileSync(`${__dirname}/${f}`, 'utf8');
 const src = read('index.html').split('<script>')[1].split('</script>')[0];
 const app = new Function('document', src +
-    '; return { parseReference, getDeonLink, passage, toVulgate, toEnglish, recordingPath, grammarText, setMap: m => bibliaMap = m };')({ addEventListener() {} });
+    '; return { parseReference, getDeonLink, passage, toVulgate, toEnglish, recordingPath, grammarText, voiceFor, canSpeak, setMap: m => bibliaMap = m };')({ addEventListener() {} });
 app.setMap(JSON.parse(read('biblia_map.json')));
 const data = JSON.parse(read('proroctwa1.json'));
 
@@ -58,4 +58,17 @@ assert(generated.includes('dist/ gotowy'));
 const gram = { g: { x: 'liczebnik główny, r. męski' } };
 assert.strictEqual(app.grammarText(gram, 'H0996G', 'x'), 'przyimek lub przysłówek, r. męski');
 assert.strictEqual(app.grammarText(gram, 'H8147', 'x'), 'liczebnik główny, r. męski');
+// wybór głosu: zwykły przed „żartobliwym”, lepsza jakość przed zwykłym; pusta lista nie ukrywa przycisków
+let voices = [
+    { lang: 'en-US', name: 'Albert', voiceURI: 'com.apple.speech.synthesis.voice.Albert' },
+    { lang: 'en-US', name: 'Samantha', voiceURI: 'com.apple.voice.compact.en-US.Samantha' },
+];
+globalThis.window = { speechSynthesis: { getVoices: () => voices } };
+assert.strictEqual(app.voiceFor('en').name, 'Samantha');
+voices.push({ lang: 'en-US', name: 'Ava', voiceURI: 'com.apple.voice.premium.en-US.Ava' });
+assert.strictEqual(app.voiceFor('en').name, 'Ava');
+assert.strictEqual(app.canSpeak('he'), false);
+voices = [];
+assert.strictEqual(app.canSpeak('he'), true);
+delete globalThis.window;
 console.log(`OK: ${data.length} wpisów`);
