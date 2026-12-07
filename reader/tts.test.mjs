@@ -36,7 +36,8 @@ assert.strictEqual(part.headers.get("content-range"), "bytes 0-1/10");
 assert.strictEqual(await part.text(), "01");
 assert.strictEqual(await (await get({ lang: "grc", text: "λόγος" })).text(), "0123456789");
 assert.strictEqual(calls.length, 1);
-assert.strictEqual(calls[0].voice.name, "el-GR-Chirp3-HD-Charon");
+assert.strictEqual(calls[0].voice.name, "el-GR-Wavenet-B");
+assert.strictEqual(calls[0].voice.languageCode, "el-GR");
 assert.strictEqual(await ranged(new Request("https://x", { headers: { range: "bytes=-3" } }), new TextEncoder().encode("0123456789").buffer, 1).text(), "789");
 
 // podpisany werset przekładu

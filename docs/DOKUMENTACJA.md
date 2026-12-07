@@ -177,14 +177,15 @@ Ctrl/⌘/Shift + klik otwiera źródło jak zwykły link. Zakres wersetów w jed
 
 Języki lektora: polski, włoski (dla łaciny, wymowa kościelna), angielski, nowogrecki, hebrajski współczesny.
 
-**Lektor w chmurze** (`reader/tts.js`, test `reader/tts.test.mjs`): Google Chirp 3 HD, męski głos Charon.
+**Lektor w chmurze** (`reader/tts.js`, test `reader/tts.test.mjs`): Google WaveNet: `pl-PL-Wavenet-G`, `it-IT-Wavenet-F`, `en-US-Wavenet-D`, `he-IL-Wavenet-B` (męskie), `el-GR-Wavenet-B` (żeński, męskiego nie ma).
 
 - Włącza się, gdy Worker ma sekret `GOOGLE_TTS_KEY` (panel Cloudflare: Worker → Settings → Variables and Secrets).
 - `GET /tts?status` → `{ ok }`; `GET /tts?lang=…&text=…[&sig=…]` → MP3, z obsługą `Range` (wymaga jej iOS).
 - Czyta tylko teksty ze strony: oryginały z listy skrótów `dist/tts-dozwolone.json`, przekłady z podpisem z `/fragment`.
-- Limit 900 000 znaków miesięcznie (Durable Object `Licznik`); po nim `429` i lektor przeglądarki.
+- Limit 3 600 000 znaków miesięcznie (Durable Object `Licznik`); po nim `429` i lektor przeglądarki.
 - Pamięć podręczna: przekłady dobę, oryginały 30 dni. Czytany tekst trafia do Google.
-- Płatności w Google muszą być włączone; darmowa pula to 1 mln znaków miesięcznie. Zużycie tego samego projektu poza serwisem licznik nie widzi.
+- Płatności w Google muszą być włączone; darmowa pula WaveNet to 4 mln znaków miesięcznie, potem 4 USD za milion. Zużycie tego samego projektu poza serwisem licznik nie widzi.
+- Zabezpieczenia w Google (projekt `pismo-tts`): klucz ograniczony do Cloud Text-to-Speech API, 30 zapytań na minutę, limity innych rodzin głosów ustawione na 0, budżet 3,50 zł z alertami. Budżet tylko powiadamia, nie blokuje wydatków.
 
 **Safari na iOS**
 - Tryb cichy wycisza lektora. Strona o tym informuje; kodem nie da się tego obejść.

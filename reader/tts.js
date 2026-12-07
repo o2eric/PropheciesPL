@@ -1,8 +1,9 @@
-// Lektor w chmurze: Google Chirp 3 HD, głos Charon. Klucz to sekret Workera GOOGLE_TTS_KEY.
+// Lektor w chmurze: Google WaveNet. Klucz to sekret Workera GOOGLE_TTS_KEY.
 // Czytane są wyłącznie teksty ze strony: oryginały z listy skrótów (budowanej w build.mjs),
 // a przekłady pobierane na żywo tylko z podpisem dołączonym przez /fragment.
-export const LIMIT = 900_000; // znaków miesięcznie; darmowa pula Google to 1 mln
-const VOICES = { pl: "pl-PL", la: "it-IT", en: "en-US", grc: "el-GR", he: "he-IL" };
+export const LIMIT = 3_600_000; // znaków miesięcznie; darmowa pula WaveNet to 4 mln
+// męskie głosy; grecki WaveNet istnieje tylko żeński
+const VOICES = { pl: "pl-PL-Wavenet-G", la: "it-IT-Wavenet-F", en: "en-US-Wavenet-D", grc: "el-GR-Wavenet-B", he: "he-IL-Wavenet-B" };
 
 export function prepare(text, lang) {
     const clean = text.replace(/[\[\]<>«»]/g, "");
@@ -97,7 +98,7 @@ export async function tts(request, env) {
 
     // przekłady chronione (z podpisem) trzymamy dobę, oryginały miesiąc
     const maxAge = sig ? 86400 : 2592000;
-    const cacheKey = new Request(`${url.origin}/tts?charon=${id}`);
+    const cacheKey = new Request(`${url.origin}/tts?voice=${VOICES[lang]}&h=${id}`);
     const cached = await caches.default.match(cacheKey);
     if (cached) return ranged(request, await cached.arrayBuffer(), maxAge);
 
@@ -110,7 +111,7 @@ export async function tts(request, env) {
         headers: { "content-type": "application/json", "x-goog-api-key": env.GOOGLE_TTS_KEY },
         body: JSON.stringify({
             input: { text: spoken },
-            voice: { languageCode: VOICES[lang], name: `${VOICES[lang]}-Chirp3-HD-Charon` },
+            voice: { languageCode: VOICES[lang].slice(0, 5), name: VOICES[lang] },
             audioConfig: { audioEncoding: "MP3", speakingRate: lang === "pl" ? 1 : 0.9 }
         })
     });
