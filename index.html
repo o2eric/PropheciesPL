@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>351 Proroctw Mesjańskich - Kompletny Katalog</title>
+    <title>352 Proroctwa Mesjańskich - Kompletny Katalog</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -363,7 +363,7 @@
 <body>
     <div class="container">
         <header>
-            <h1>📖 351 Proroctw Mesjańskich</h1>
+            <h1>📖 352 Proroctwa Mesjańskie</h1>
             <p class="subtitle">Kompletny katalog przepowiedni Starego Testamentu spełnionych w Chrystusie</p>
             <div class="stats">
                 <div class="stat-card">
@@ -488,7 +488,12 @@
             "2 List Jana": "2 J", "2 Jana": "2 J",
             "3 List Jana": "3 J", "3 Jana": "3 J",
             "List Judy": "Jud", "Judy": "Jud",
-            "Apokalipsa": "Ap"
+            "Apokalipsa": "Ap",
+            "Apokalipsa św. Jana": "Ap",
+            "Ewangelia według Mateusza": "Mt", "Ewangelia według Marka": "Mk",
+            "Ewangelia według Łukasza": "Łk", "Ewangelia według Jana": "J",
+            "1 List do Piotra": "1 P", "2 List do Piotra": "2 P",
+            "Księga Kapłańska": "Kpł", "Księga Koheleta": "Koh", "Księga 1 Królewska": "1 Krl"
         };
 
         const CODE_TO_PISMO_SWIETE = {
@@ -559,13 +564,63 @@
             }
         }
 
+        // Dane mają numerację Biblii Tysiąclecia. Wulgata i przekłady angielskie liczą czasem inaczej.
+        // Psalmy, w których nagłówek to w BT 1 lub 2 wersety (angielskie go nie numerują):
+        const PS_TITLE_1 = new Set([3,4,5,6,7,8,9,12,18,19,20,21,22,30,31,34,36,38,39,40,41,42,44,45,46,47,48,49,53,55,56,57,58,59,61,62,63,64,65,67,68,69,70,75,76,77,80,81,83,84,85,88,89,92,102,108,140,142]);
+        const PS_TITLE_2 = new Set([51,52,54,60]);
+        const DEUTERO = new Set(["Tb", "Jdt", "1 Mch", "2 Mch", "Mdr", "Syr", "Ba"]);
+
+        // shortcut: poza Psalmami tylko rozdziały obecne w danych, przy nowych wpisach sprawdź numerację
+        function toWestern(code, ch, v) {
+            if (code === "Mi" && ch === 4 && v === 14) return [5, 1];
+            if (code === "Mi" && ch === 5) return [5, v + 1];
+            if ((code === "Iz" || code === "Jr") && ch === 8 && v === 23) return [9, 1];
+            if ((code === "Iz" || code === "Jr") && ch === 9) return [9, v + 1];
+            if (code === "Oz" && ch === 2) return v <= 2 ? [1, v + 9] : [2, v - 2];
+            if (code === "Dn" && ch === 6) return v === 1 ? [5, 31] : [6, v - 1];
+            if (code === "Jl" && ch === 3) return [2, v + 27];
+            if (code === "Jl" && ch === 4) return [3, v];
+            return [ch, v];
+        }
+
+        function toVulgate(code, ch, v) {
+            // Wulgata łączy tu końcowe wersety
+            if (code === "Ps" && ch === 16 && v === 11) return [15, 10];
+            if (code === "Joz" && ch === 21 && v === 45) return [21, 43];
+            if (code !== "Ps") return toWestern(code, ch, v);
+            if (ch <= 8 || ch >= 148) return [ch, v];
+            if (ch === 10) return [9, v + 21];
+            if (ch === 115) return [113, v + 8];
+            if (ch === 116) return v <= 9 ? [114, v] : [115, v - 9];
+            if (ch === 147) return v <= 11 ? [146, v] : [147, v - 11];
+            if (ch === 9 || ch === 114) return [ch === 9 ? 9 : 113, v];
+            return [ch - 1, v];
+        }
+
+        function toEnglish(code, ch, v) {
+            if (code !== "Ps") return toWestern(code, ch, v);
+            const title = PS_TITLE_2.has(ch) ? 2 : PS_TITLE_1.has(ch) ? 1 : 0;
+            return [ch, Math.max(1, v - title)];
+        }
+
+        function passage(convert, code, chapter, verse) {
+            const [first, last] = String(verse).split(/[–-]/).map(Number);
+            const [c1, v1] = convert(code, chapter, first);
+            let ref = `${c1}:${v1}`;
+            if (last) {
+                const [c2, v2] = convert(code, chapter, last);
+                ref += c2 === c1 ? `-${v2}` : `-${c2}:${v2}`;
+            }
+            return `${BOOK_NAME_MAP[code]} ${ref}`;
+        }
+
         function getDeonLink(bookCode, chapter, verse = null) {
             if (!bibliaMap[bookCode]) return null;
             const chapterId = bibliaMap[bookCode][String(chapter)];
             if (!chapterId) return null;
             
             let url = `https://biblia.deon.pl/rozdzial.php?id=${chapterId}`;
-            if (verse) url += `#W${verse}`;
+            if (verse) url += `#W${parseInt(verse)}`;
             return url;
         }
 
@@ -574,20 +629,18 @@
             if (!psBookCode) return null;
             
             let url = `https://pismoswiete.pl/app/#/tome/${psBookCode}/chapter/${chapter}`;
-            if (verse) url += `/${verse}`;
+            if (verse) url += `/${parseInt(verse)}`;
             return url;
         }
 
         function getBibleGatewayLinks(bookCode, chapter, verse) {
-            const engBookName = BOOK_NAME_MAP[bookCode];
-            if (!engBookName) return null;
-            
-            const verseParam = verse ? `:${verse}` : '';
-            const passage = `${engBookName}+${chapter}${verseParam}`;
-            
+            if (!BOOK_NAME_MAP[bookCode]) return null;
+            const url = (convert, version) =>
+                `https://www.biblegateway.com/passage/?search=${encodeURIComponent(passage(convert, bookCode, chapter, verse))}&version=${version}`;
+
             return {
-                vulgata: `https://www.biblegateway.com/passage/?search=${passage}&version=VULGATE`,
-                niv: `https://www.biblegateway.com/passage/?search=${passage}&version=NIV`
+                vulgata: url(toVulgate, 'VULGATE'),
+                niv: url(toEnglish, DEUTERO.has(bookCode) ? 'NRSVCE' : 'NIV')
             };
         }
 
