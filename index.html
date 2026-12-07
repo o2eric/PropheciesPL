@@ -3,414 +3,216 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>352 Proroctwa Mesjańskich - Kompletny Katalog</title>
+    <meta name="color-scheme" content="light dark">
+    <title>351 proroctw mesjańskich — synopsa</title>
+    <meta name="description" content="351 zapowiedzi Mesjasza ze Starego Testamentu i ich wypełnienie w Nowym, obok siebie.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%238A2B1F'/%3E%3Cpath d='M7 9h7v14H7zM18 9h7v14h-7z' fill='%23FAF8F3'/%3E%3C/svg%3E">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: #2c3e50;
-            min-height: 100vh;
-            padding: 20px;
+        :root {
+            --paper: #FAF8F3; --ink: #1E1C19; --rubric: #8A2B1F;
+            --muted: #5C574E; --rule: #D9D3C5; --edge: #817A6C;
+            --serif: Cambria, Georgia, serif;
+            --ui: system-ui, -apple-system, "Segoe UI", sans-serif;
+            --bar: 70px;
+            --motion-fast: 120ms; --motion-base: 200ms;
+            --ease-standard: cubic-bezier(0.2, 0, 0, 1); --ease-decelerate: cubic-bezier(0, 0, 0, 1);
         }
-        .container { max-width: 1800px; margin: 0 auto; }
-        header {
-            background: white;
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
-            margin-bottom: 40px;
-            text-align: center;
-        }
-        h1 {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 10px;
-            font-size: 3em;
-            font-weight: 800;
-        }
-        .subtitle { color: #7f8c8d; font-size: 1.2em; margin-top: 10px; }
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin-top: 30px;
-        }
-        .stat-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 25px;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
-        }
-        .stat-value { font-size: 2.5em; font-weight: bold; }
-        .stat-label { font-size: 0.95em; opacity: 0.9; margin-top: 8px; }
-        .filter-section {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            margin-bottom: 40px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
-        }
-        .filter-header {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 20px;
-            align-items: end;
-            margin-bottom: 25px;
-        }
-        .search-wrapper { position: relative; flex: 1; }
-        .search-wrapper input {
-            width: 100%;
-            padding: 15px 20px 15px 45px;
-            border: 2px solid #ecf0f1;
-            border-radius: 10px;
-            font-size: 1em;
-        }
-        .search-wrapper input:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-        }
-        .search-wrapper::before {
-            content: '🔍';
-            position: absolute;
-            left: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-        }
-        .reset-btn button {
-            padding: 15px 35px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 1em;
-            font-weight: 600;
-            transition: all 0.3s;
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
-            white-space: nowrap;
-        }
-        .reset-btn button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
-        }
-        .categories-label {
-            font-weight: 700;
-            color: #2c3e50;
-            font-size: 1.1em;
-            margin-bottom: 15px;
-        }
-        .filter-categories {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-        .checkbox-item {
-            display: flex;
-            align-items: center;
-        }
-        .checkbox-item input[type="checkbox"] {
-            margin-right: 8px;
-            width: 18px;
-            height: 18px;
-            cursor: pointer;
-            accent-color: #667eea;
-        }
-        .checkbox-item label {
-            cursor: pointer;
-            user-select: none;
-            font-weight: 500;
-            color: #2c3e50;
-        }
-        .main-content {
-            display: grid;
-            grid-template-columns: 1fr 320px;
-            gap: 40px;
-        }
-        .prophecies-column {
-            display: grid;
-            gap: 25px;
-        }
-        .prophecy-card {
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-            border-top: 5px solid #667eea;
-            transition: all 0.3s;
-        }
-        .prophecy-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
-        }
-        .prophecy-header {
-            display: flex;
-            gap: 15px;
-            align-items: center;
-            margin-bottom: 15px;
-            flex-wrap: wrap;
-        }
-        .prophecy-id {
-            display: inline-block;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.9em;
-            font-weight: 700;
-        }
-        .prophecy-category {
-            display: inline-block;
-            background: #f0f2f5;
-            color: #667eea;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.9em;
-            font-weight: 600;
-        }
-        .prophecy-title {
-            font-size: 1.6em;
-            color: #667eea;
-            margin: 20px 0 12px 0;
-            font-weight: 700;
-        }
-        .prophecy-description {
-            color: #555;
-            font-size: 1.05em;
-            line-height: 1.7;
-            font-style: italic;
-            margin: 15px 0;
-        }
-        .references {
-            margin-top: 25px;
-            padding-top: 20px;
-            border-top: 2px solid #ecf0f1;
-        }
-        .reference-section { margin-bottom: 20px; }
-        .reference-label {
-            font-weight: 700;
-            color: #2c3e50;
-            margin-bottom: 12px;
-            font-size: 0.95em;
-            text-transform: uppercase;
-        }
-        .testament-badge {
-            display: inline-block;
-            padding: 4px 12px;
-            background: #e3f2fd;
-            color: #1976d2;
-            border-radius: 5px;
-            font-size: 0.75em;
-            font-weight: 700;
-            margin-left: 10px;
-        }
-        .testament-badge.nt {
-            background: #fff3e0;
-            color: #f57c00;
-        }
-        .reference {
-            background: #f8fafb;
-            padding: 15px;
-            border-radius: 8px;
-            border-left: 4px solid #667eea;
-            margin-bottom: 12px;
-        }
-        .reference.nt { border-left-color: #f57c00; }
-        .reference-citation {
-            font-weight: 600;
-            color: #2c3e50;
-            margin-bottom: 10px;
-            font-size: 1.05em;
-        }
-        .reference-links {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-            gap: 8px;
-        }
-        .ref-link {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 10px 12px;
-            background: #667eea;
-            color: white;
-            text-decoration: none;
-            border-radius: 6px;
-            font-size: 0.8em;
-            font-weight: 600;
-            transition: all 0.2s;
-            white-space: nowrap;
-            text-align: center;
-        }
-        .ref-link:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
-        }
-        .ref-link.deon { background: #d32f2f; }
-        .ref-link.deon:hover { background: #b71c1c; }
-        .ref-link.pawel { background: #388e3c; }
-        .ref-link.pawel:hover { background: #2e7d32; }
-        .ref-link.vulgata { background: #1976d2; }
-        .ref-link.vulgata:hover { background: #1565c0; }
-        .ref-link.niv { background: #7b1fa2; }
-        .ref-link.niv:hover { background: #6a1b9a; }
-        .sidebar {
-            position: sticky;
-            top: 20px;
-            height: fit-content;
-        }
-        .sidebar-card {
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-            border-top: 5px solid #667eea;
-        }
-        .sidebar-title {
-            font-weight: 700;
-            font-size: 1.15em;
-            color: #2c3e50;
-            margin-bottom: 20px;
-        }
-        .books-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            max-height: 70vh;
-            overflow-y: auto;
-        }
-        .books-list::-webkit-scrollbar { width: 6px; }
-        .books-list::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
-        .books-list::-webkit-scrollbar-thumb { background: #667eea; border-radius: 10px; }
-        .book-item {
-            display: flex;
-            align-items: center;
-            padding: 12px;
-            background: #f8fafb;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .book-item:hover {
-            background: #667eea;
-            color: white;
-        }
-        .book-item input[type="checkbox"] {
-            margin-right: 10px;
-            width: 16px;
-            height: 16px;
-            cursor: pointer;
-            flex-shrink: 0;
-            accent-color: #667eea;
-        }
-        .book-item label {
-            cursor: pointer;
-            user-select: none;
-            flex: 1;
-            font-weight: 500;
-            font-size: 0.95em;
-        }
-        .no-results {
-            grid-column: 1/-1;
-            background: #f8fafb;
-            padding: 60px;
-            border-radius: 12px;
-            text-align: center;
-            color: #7f8c8d;
-            font-size: 1.1em;
-        }
-        .loading {
-            grid-column: 1/-1;
-            text-align: center;
-            padding: 60px;
-            color: white;
-            font-size: 1.2em;
-        }
-        .error-message {
-            grid-column: 1/-1;
-            background: #ffebee;
-            border: 2px solid #ef5350;
-            color: #c62828;
-            padding: 30px;
-            border-radius: 12px;
-            text-align: center;
-            font-weight: 600;
-        }
-        @media (max-width: 1200px) {
-            .main-content { grid-template-columns: 1fr; }
-            .sidebar { position: static; }
-            .books-list {
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-                max-height: none;
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --paper: #171512; --ink: #E8E3D8; --rubric: #E58A74;
+                --muted: #ADA698; --rule: #3A362F; --edge: #7D766A;
             }
         }
-        @media (max-width: 768px) {
-            h1 { font-size: 2em; }
-            .filter-header { grid-template-columns: 1fr; }
-            .prophecy-card { padding: 20px; }
-            .prophecy-title { font-size: 1.3em; }
-            .reference-links { grid-template-columns: repeat(2, 1fr); }
-            .ref-link { font-size: 0.75em; padding: 8px 10px; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-padding-top: calc(var(--bar) + 8px); }
+        body { font: 1.125rem/1.55 var(--serif); background: var(--paper); color: var(--ink); overflow-wrap: break-word; }
+        [hidden] { display: none !important; }
+        a { color: var(--rubric); text-underline-offset: .2em; }
+        ::selection { background: var(--rubric); color: var(--paper); }
+        :focus-visible { outline: 3px solid var(--rubric); outline-offset: 2px; }
+        .wrap { max-width: 72rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem); }
+        .skip { position: absolute; left: 1rem; top: -10rem; z-index: 3; background: var(--paper); padding: .6rem 1rem; }
+        .skip:focus { top: .5rem; }
+        .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+        header { padding-top: 1.25rem; padding-bottom: .5rem; }
+        h1 { font-size: clamp(1.6rem, 4.5vw, 2.25rem); font-weight: 400; line-height: 1.15; letter-spacing: -.01em; }
+        header p { color: var(--muted); font-style: italic; }
+
+        input, select, button { font: 1rem var(--ui); color: var(--ink); background: var(--paper); min-height: 44px; border: 1px solid var(--edge); border-radius: 2px; padding: 0 .75rem; }
+        button { cursor: pointer; }
+        .toolbar { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--ink); font-family: var(--ui); }
+        .toolbar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding-top: .6rem; padding-bottom: .6rem; }
+        #q { flex: 1 1 16rem; min-width: 0; }
+        .pref { display: flex; align-items: center; gap: .4rem; font-size: .875rem; }
+        #count { font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 6.5em; }
+
+        fieldset { border: 0; min-width: 0; }
+        .choice { position: relative; display: block; cursor: pointer; font-family: var(--ui); font-size: .9375rem; }
+        .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; }
+        .choice span { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 44px; padding: 0 .65rem; }
+        .choice small { font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+        .choice input:focus-visible + span { outline: 3px solid var(--rubric); outline-offset: -3px; }
+        .choice:hover span { text-decoration: underline; }
+        #categories { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--rule); padding: .25rem 0; }
+        #categories input:checked + span { box-shadow: inset 0 -3px var(--rubric); font-weight: 600; }
+
+        .layout { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 2.5rem; }
+        .book-select { display: flex; align-items: center; gap: .5rem; padding: .75rem 0; border-bottom: 1px solid var(--rule); font: .875rem var(--ui); }
+        .book-select select { flex: 1; min-width: 0; }
+        #books { display: none; }
+        #books .group { font: 600 .75rem var(--ui); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 1rem .65rem .25rem; }
+        #books input:checked + span { background: var(--ink); color: var(--paper); }
+        #books input:checked + span small { color: var(--paper); }
+        @media (min-width: 60rem) {
+            .layout { grid-template-columns: 15rem minmax(0, 1fr); }
+            .book-select { display: none; }
+            #books { display: block; position: sticky; top: var(--bar); align-self: start; max-height: calc(100vh - var(--bar)); overflow-y: auto; padding: .5rem .25rem 2rem 0; }
         }
+
+        .entry { padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
+        .meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font: .8125rem var(--ui); color: var(--muted); }
+        .copy { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: flex-end; }
+        h2 { font-size: 1.4rem; font-weight: 700; line-height: 1.25; }
+        .desc { max-width: 38em; margin-top: .25rem; }
+        .synopsis { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 1rem; }
+        .synopsis > div { border-top: 1px solid var(--rule); padding-top: .5rem; }
+        .synopsis h3 { font: 600 .75rem var(--ui); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+        .synopsis > div + div { margin-top: .75rem; }
+        @media (min-width: 40rem) {
+            .synopsis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+            .synopsis > div { padding-right: 1.25rem; }
+            .synopsis > div + div { margin-top: 0; padding: .5rem 0 0 1.25rem; border-left: 1px solid var(--rule); }
+        }
+        .ref { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1rem; }
+        .cite { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; font-size: 1.35rem; font-variant-numeric: lining-nums; }
+        .ref small, details { font: .8125rem var(--ui); color: var(--muted); }
+        summary { display: flex; align-items: center; gap: .3rem; min-height: 44px; min-width: 44px; cursor: pointer; }
+        summary::after { content: "+"; }
+        details[open] summary::after { content: "−"; }
+        details a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; margin-right: 1rem; }
+
+        /* numer jak rubryka; nić ST → NT na linii między kolumnami */
+        .num { color: var(--rubric); font-weight: 700; }
+        .copy { color: var(--muted); }
+        .copy:hover, .copy:focus-visible { color: var(--rubric); }
+        @media (min-width: 40rem) {
+            .synopsis > div + div { position: relative; }
+            .synopsis > div + div::before { content: "→"; position: absolute; left: -.75rem; top: 2.2rem; width: 1.5rem; text-align: center; background: var(--paper); color: var(--rubric); }
+        }
+        @media (max-width: 40rem) {
+            header p { display: none; }
+            #categories { flex-wrap: nowrap; overflow-x: auto; }
+            #categories .choice { flex: none; }
+        }
+
+        /* ruch: tylko opacity i transform */
+        a, .choice span { transition: color var(--motion-fast) var(--ease-standard); }
+        details[open] > a { animation: rise var(--motion-base) var(--ease-decelerate) both; }
+        #entries.enter { animation: fade var(--motion-base) var(--ease-decelerate); }
+        @keyframes rise { from { opacity: 0; transform: translateY(-4px); } }
+        @keyframes fade { from { opacity: 0; } }
+        @media (prefers-reduced-motion: reduce) {
+            details[open] > a { animation-name: fade; }
+        }
+
+        .state { padding: 2.5rem 0; }
+
+        /* dymek z cytatem */
+        #bubble { position: fixed; margin: 0; width: min(44rem, calc(100vw - 2rem)); max-height: min(75vh, 36rem); overflow-y: auto; padding: 1rem 1.25rem; background: var(--paper); color: var(--ink); border: 1px solid var(--edge); border-radius: 4px; box-shadow: 0 8px 24px rgb(0 0 0 / .18); }
+        #bubble:popover-open { animation: rise var(--motion-base) var(--ease-decelerate); }
+        #bubble header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0; }
+        #bubble h2 { font-size: 1.2rem; }
+        .verse { margin-top: .75rem; }
+        .verse h3 { font: 600 .8125rem var(--ui); color: var(--rubric); }
+        .line { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: .5rem; align-items: baseline; padding: .35rem 0; border-top: 1px solid var(--rule); }
+        .tag { font: 600 .6875rem var(--ui); letter-spacing: .06em; color: var(--muted); }
+        .line p[lang="he"] { font: 1.4rem/1.7 "SBL Hebrew", "Times New Roman", serif; }
+        .word { all: unset; cursor: pointer; display: inline-block; min-height: 32px; padding: 0 .1rem; border-bottom: 1px dotted var(--rubric); }
+        .word:hover, .word[aria-expanded="true"] { background: var(--rule); }
+        .word:focus-visible { outline: 2px solid var(--rubric); outline-offset: 1px; }
+        .word.variant { color: var(--muted); }
+        .card { margin: .25rem 0 .5rem 3.5rem; padding: .75rem 1rem; border: 1px solid var(--edge); border-radius: 4px; font-size: .9375rem; }
+        .card h4 { font-size: 1.2rem; margin: 0; }
+        .note { font: .75rem/1.5 var(--ui); color: var(--muted); margin-top: .25rem; }
+        .speak { all: unset; display: block; cursor: pointer; min-height: 32px; min-width: 32px; font: .6875rem var(--ui); color: var(--rubric); text-decoration: underline; letter-spacing: 0; }
+        .speak:focus-visible { outline: 2px solid var(--rubric); }
+        h4 .speak { display: inline-block; vertical-align: middle; font-weight: 400; }
+        .card dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .25rem .75rem; margin: .5rem 0; }
+        .card dt { font: 600 .75rem var(--ui); color: var(--muted); padding-top: .2rem; }
+        .card dd { margin: 0; }
+        .card ol { margin: 0; padding-left: 1.1rem; }
+        .card summary { cursor: pointer; font: .8125rem var(--ui); min-height: 32px; }
+        .card .def { white-space: pre-line; font-size: .875rem; }
+        .card small { color: var(--muted); font: .75rem var(--ui); }
+        @media (max-width: 40rem) { .card { margin-left: 0; } .card dl { grid-template-columns: 1fr; } }
+        .credit { margin-top: .75rem; border-top: 1px solid var(--rule); padding-top: .5rem; font: .8125rem/1.5 var(--ui); color: var(--muted); }
+        .credit a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 1rem; }
+        @media (max-width: 40rem) {
+            #bubble { inset: auto 0 0 0 !important; width: 100%; max-width: 100%; max-height: 70vh; border-radius: 12px 12px 0 0; }
+        }
+        .state button { margin-top: 1rem; }
+        footer { font: .875rem/1.6 var(--ui); color: var(--muted); padding-top: 2rem; padding-bottom: 3rem; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>📖 352 Proroctwa Mesjańskie</h1>
-            <p class="subtitle">Kompletny katalog przepowiedni Starego Testamentu spełnionych w Chrystusie</p>
-            <div class="stats">
-                <div class="stat-card">
-                    <div class="stat-value" id="totalCount">0</div>
-                    <div class="stat-label">Proroctw</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-value" id="filteredCount">0</div>
-                    <div class="stat-label">Wyświetlonych</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-value" id="categoryCount">0</div>
-                    <div class="stat-label">Kategorii</div>
-                </div>
-            </div>
-        </header>
+    <a class="skip" href="#lista">Przejdź do listy proroctw</a>
+    <header class="wrap">
+        <h1>351 proroctw mesjańskich</h1>
+        <p>Zapowiedź w Starym Testamencie i jej wypełnienie w Nowym, obok siebie.</p>
+    </header>
 
-        <div class="filter-section">
-            <div class="filter-header">
-                <div class="search-wrapper">
-                    <input type="text" id="searchInput" placeholder="Szukaj po tytule, opisie, księdze...">
-                </div>
-                <div class="reset-btn">
-                    <button onclick="resetFilters()">🔄 Reset</button>
-                </div>
-            </div>
-
-            <div class="categories-label">📚 Kategoria</div>
-            <div class="filter-categories" id="categoryFilter"></div>
-        </div>
-
-        <div class="main-content" id="mainContent">
-            <div class="loading" id="loadingContainer">⏳ Ładowanie proroctw...</div>
-            <div class="prophecies-column" id="propheciesContainer" style="display: none;"></div>
-            <div id="noResults" style="display: none;">
-                <div class="no-results">❌ Brak proroctw pasujących do kryteriów wyszukiwania</div>
-            </div>
-            <div id="errorContainer" style="display: none;"></div>
-
-            <aside class="sidebar" id="sidebar" style="display: none;">
-                <div class="sidebar-card">
-                    <div class="sidebar-title">📖 Księgi</div>
-                    <div class="books-list" id="booksList"></div>
-                </div>
-            </aside>
+    <div class="toolbar" id="toolbar" role="search">
+        <div class="wrap">
+            <label class="sr" for="q">Szukaj w tytułach, opisach i odnośnikach</label>
+            <input type="search" id="q" placeholder="Szukaj: słowo lub siglum, np. Iz 53" autocomplete="off">
+            <label class="pref">Przekład
+                <select id="pref">
+                    <option value="deon">Deon</option>
+                    <option value="pawel">Św. Paweł</option>
+                    <option value="vulgata">Wulgata</option>
+                    <option value="eng">ENG</option>
+                </select>
+            </label>
+            <p id="count" role="status" aria-live="polite"></p>
+            <button type="button" id="reset" hidden>Wyczyść filtry</button>
         </div>
     </div>
+
+    <div class="wrap">
+        <fieldset><legend class="sr">Kategoria</legend><div id="categories"></div></fieldset>
+        <div class="layout">
+            <fieldset id="books"><legend class="sr">Księga Starego Testamentu</legend></fieldset>
+            <main id="lista" tabindex="-1">
+                <label class="book-select">Księga <select id="bookSelect"></select></label>
+                <p class="state" id="status" role="alert">Wczytywanie proroctw…</p>
+                <div id="entries"></div>
+                <div class="state" id="empty" hidden>
+                    <p>Żadne proroctwo nie pasuje do wybranych filtrów.</p>
+                    <button type="button" id="emptyReset">Wyczyść filtry</button>
+                </div>
+            </main>
+        </div>
+    </div>
+    <p class="sr" id="announce" aria-live="polite"></p>
+    <div id="bubble" popover aria-labelledby="bubbleTitle">
+        <header><h2 id="bubbleTitle"></h2><button type="button" popovertarget="bubble" popovertargetaction="hide">Zamknij</button></header>
+        <div id="bubbleBody" aria-live="polite"></div>
+        <p class="credit" id="bubbleCredit"></p>
+    </div>
+
+    <footer class="wrap">Zestawienie odnośników według listy
+        <a href="https://www.alphaadv.net/bbc/351prophesies.html" target="_blank" rel="noopener">351 Old Testament Prophecies</a>.
+        Polskie tytuły i opisy są opracowaniem własnym. Numeracja według Biblii Tysiąclecia.
+        Tekst hebrajski i grecki słowo po słowie oraz słownik:
+        <a href="https://www.stepbible.org" target="_blank" rel="noopener">STEP Bible</a>,
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>;
+        wybrane wersety, polskie znaczenia tłumaczone maszynowo.
+        Septuaginta: H.B. Swete, transkrypcja First1KGreek,
+        <a href="https://github.com/QuantForgeSoftware/lxx" target="_blank" rel="noopener">QuantForge/lxx</a>,
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>
+        (plik septuaginta.json na tej samej licencji).
+        Fragmenty Biblii Tysiąclecia (© Pallottinum) i NIV (© Biblica) przytaczane są w celach edukacyjnych,
+        tylko w zakresie cytowanych wersetów; pełne prawa należą do wydawców.</footer>
 
     <script>
         let bibliaMap = {};
@@ -534,20 +336,6 @@
             "Jud": "Jude", "Ap": "Revelation"
         };
 
-        let allProphecies = [];
-        let filteredProphecies = [];
-        let allCategories = new Set();
-        let allBooks = new Set();
-        let selectedBooks = new Set();
-
-        const categoryOrder = {
-            "Narodziny": 1,
-            "Działalność": 2,
-            "Odrzucenie i Męka": 3,
-            "Zmartwychwstanie": 4,
-            "Paruzja i Nowe Stworzenie": 5
-        };
-
         function parseReference(ref) {
             try {
                 const match = ref.match(/^(.+?)\s+(\d+)[,:;]\s*(\d+(?:[–-]\d+)?)/);
@@ -580,6 +368,7 @@
             if (code === "Dn" && ch === 6) return v === 1 ? [5, 31] : [6, v - 1];
             if (code === "Jl" && ch === 3) return [2, v + 27];
             if (code === "Jl" && ch === 4) return [3, v];
+            if (code === "Ml" && ch === 3 && v >= 19) return [4, v - 18];
             return [ch, v];
         }
 
@@ -598,6 +387,7 @@
         }
 
         function toEnglish(code, ch, v) {
+            if (code === "Jon" && ch === 2) return v === 1 ? [1, 17] : [2, v - 1];
             if (code !== "Ps") return toWestern(code, ch, v);
             const title = PS_TITLE_2.has(ch) ? 2 : PS_TITLE_1.has(ch) ? 1 : 0;
             return [ch, Math.max(1, v - title)];
@@ -644,208 +434,571 @@
             };
         }
 
-        async function loadData() {
-            try {
-                document.getElementById('loadingContainer').style.display = 'block';
-                
-                const mapResponse = await fetch('biblia_map.json');
-                if (!mapResponse.ok) throw new Error(`Błąd ładowania mapy Deon: HTTP ${mapResponse.status}`);
-                bibliaMap = await mapResponse.json();
-                
-                const prophecyResponse = await fetch('proroctwa1.json');
-                if (!prophecyResponse.ok) throw new Error(`Błąd ładowania proroctw: HTTP ${prophecyResponse.status}`);
-                allProphecies = await prophecyResponse.json();
-                
-                if (!Array.isArray(allProphecies)) {
-                    throw new Error('Proroctwa nie są tablicą JSON');
-                }
-                
-                allProphecies = allProphecies.filter((p, i, a) => 
-                    a.findIndex(t => t.id === p.id) === i
-                );
+        const CATEGORIES = ["Narodziny", "Działalność", "Odrzucenie i Męka", "Zmartwychwstanie", "Paruzja i Nowe Stworzenie"];
+        const BOOK_GROUPS = [
+            ["Pięcioksiąg", ["Rdz", "Wj", "Kpł", "Lb", "Pwt"]],
+            ["Księgi historyczne", ["Joz", "Sdz", "Rt", "1 Sm", "2 Sm", "1 Krl", "2 Krl", "1 Krn", "2 Krn", "Ezd", "Ne", "Tb", "Jdt", "Est", "1 Mch", "2 Mch"]],
+            ["Księgi mądrościowe", ["Hi", "Ps", "Prz", "Koh", "Pnp", "Mdr", "Syr"]],
+            ["Prorocy więksi", ["Iz", "Jr", "Lm", "Ba", "Ez", "Dn"]],
+            ["Prorocy mniejsi", ["Oz", "Jl", "Am", "Ab", "Jon", "Mi", "Na", "Ha", "So", "Ag", "Za", "Ml"]]
+        ];
+        const TRANSLATIONS = { deon: "Deon", pawel: "Św. Paweł", vulgata: "Wulgata", eng: "ENG" };
 
-                document.getElementById('totalCount').textContent = allProphecies.length;
-                initializeApp();
-                document.getElementById('loadingContainer').style.display = 'none';
-            } catch (error) {
-                showError(`⚠️ ${error.message}`);
-                console.error('Błąd:', error);
+        let entries = [];
+        const state = { category: "", book: "", q: "" };
+        let pref = "deon";
+
+        const $ = id => document.getElementById(id);
+
+        function el(tag, props = {}, ...children) {
+            const node = Object.assign(document.createElement(tag), props);
+            node.append(...children);
+            return node;
+        }
+
+        // ł nie rozkłada się w NFD
+        function fold(text) {
+            return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l");
+        }
+
+        function prepare(p) {
+            const st = parseReference(`${p.book} ${p.chapter},${p.verses}`);
+            const nt = p.nt.split("; ").map(text => {
+                const ref = parseReference(text);
+                return ref ? { ...ref, label: `${ref.bookCode} ${ref.chapter},${ref.verse}` } : { label: text };
+            });
+            const refs = [st ? { ...st, label: `${st.bookCode} ${p.chapter},${p.verses}` } : { label: `${p.book} ${p.chapter},${p.verses}` }, ...nt];
+            const text = fold([p.title, p.description, p.book, p.nt, ...refs.map(r => r.label)].join("\n"));
+            return { ...p, refs, text, code: st ? st.bookCode : "" };
+        }
+
+        // "Iz 53" lub "iz53,5" szuka dokładnie rozdziału (i wersetu), a nie ciągu znaków: "Iz 5" to nie "Iz 53"
+        function matcher(query) {
+            const q = fold(query.trim()).replace(/\s+/g, " ");
+            const m = q.match(/^([1-3]? ?[a-z]+)\.? ?(\d+)(?: ?[,:] ?(\d+))?$/);
+            const code = m && Object.keys(BOOK_NAME_MAP).find(c => fold(c).replace(" ", "") === m[1].replace(" ", ""));
+            if (!code) return entry => entry.text.includes(q);
+            return entry => entry.refs.some(r => {
+                if (r.bookCode !== code || r.chapter !== Number(m[2])) return false;
+                if (!m[3]) return true;
+                const [first, last = first] = r.verse.split(/[–-]/).map(Number);
+                return Number(m[3]) >= first && Number(m[3]) <= last;
+            });
+        }
+
+        function linksFor(ref) {
+            if (!ref.bookCode) return {};
+            const args = [ref.bookCode, ref.chapter, ref.verse];
+            const gateway = getBibleGatewayLinks(...args) || {};
+            return { deon: getDeonLink(...args), pawel: getPismoSwieteLinkV3(...args), vulgata: gateway.vulgata, eng: gateway.niv };
+        }
+
+        function external(href, label, props = {}) {
+            return el("a", { href, target: "_blank", rel: "noopener", ...props }, label);
+        }
+
+        // adres pośrednika (reader/worker.js); po wdrożeniu wpisz tu adres Workera
+        const READER_URL = "fragment";
+        let bubbleRequest = 0;
+        // zamknięcie dymka przerywa czytanie
+        document.addEventListener("toggle", e => { if (e.target.id === "bubble" && e.newState === "closed") stopAudio(); }, true);
+
+        // Słowa i słownik (STEPBible, CC BY 4.0) wczytywane dopiero przy pierwszym użyciu
+        const dataCache = {};
+        function loadOnce(file) {
+            dataCache[file] ||= loadJSON(file).catch(e => { delete dataCache[file]; throw e; });
+            return dataCache[file];
+        }
+
+        // Kodeks Watykański (Vat. gr. 1209): numer skanu, na którym zaczyna się księga
+        const VATICANUS = { "Rdz": 5, "Wj": 47, "Kpł": 103, "Lb": 142, "Pwt": 195, "Joz": 242, "Rt": 308, "1 Sm": 313, "2 Sm": 358, "2 Krl": 446, "1 Krn": 488, "Ps": 629, "Prz": 718, "Pnp": 767, "Hi": 773, "Oz": 949, "Mi": 966, "Jl": 972, "Jon": 977, "Ag": 988, "Za": 991, "Ml": 1003, "Iz": 1006, "Jr": 1068, "Ez": 1147, "Dn": 1210, "Mt": 1239, "Mk": 1281, "Łk": 1308, "J": 1353, "Dz": 1386, "1 P": 1434, "2 P": 1438, "1 J": 1441, "Rz": 1449, "1 Kor": 1465, "2 Kor": 1481, "Ga": 1492, "Ef": 1497, "Flp": 1503, "Kol": 1506, "Hbr": 1516, "Ap": 1527 };
+
+        function vaticanusLink(ref) {
+            const page = VATICANUS[ref.bookCode];
+            if (!page) return null;
+            const ch = Number(ref.chapter);
+            // brakujące partie oryginału z IV w. uzupełniono w XV w.
+            const later = ref.bookCode === "Ap" || (ref.bookCode === "Rdz" && ch <= 46) ||
+                (ref.bookCode === "Ps" && ch >= 106 && ch <= 138) || (ref.bookCode === "Hbr" && ch >= 9);
+            return external(`https://digi.vatlib.it/view/MSS_Vat.gr.1209/${String(page).padStart(4, "0")}`,
+                `Kodeks Watykański, początek księgi${later ? " (w części uzupełnienie z XV w.)" : ""}`);
+        }
+
+        // Lektor przeglądarki (Web Speech API). Łacinę czyta głos włoski (wymowa kościelna),
+        // grekę i hebrajski głosy współczesne, więc to nie jest wymowa starożytna.
+        const SPEECH_LANG = { pl: "pl", la: "it", en: "en", grc: "el", he: "he" };
+
+        function voiceFor(lang) {
+            const prefix = SPEECH_LANG[lang];
+            const voices = (window.speechSynthesis?.getVoices() || []).filter(v =>
+                v.lang.toLowerCase().startsWith(prefix) || (prefix === "he" && v.lang.toLowerCase().startsWith("iw")));
+            return voices.find(v => /natural|enhanced|premium/i.test(v.name)) || voices[0];
+        }
+
+        // Tekst dla lektora: bez znaków kantylacji i nawiasów redakcyjnych; grekę politoniczną
+        // współczesny głos czyta lepiej w zapisie z jednym akcentem
+        function spoken(text, lang) {
+            const clean = text.replace(/[\u0591-\u05AF\u05BD\u05C0\u05C3\[\]<>«»]/g, "");
+            if (lang !== "grc") return clean;
+            return clean.normalize("NFD")
+                .replace(/[\u0313\u0314\u0345]/g, "")
+                .replace(/[\u0300\u0342]/g, "\u0301")
+                .normalize("NFC");
+        }
+
+        // Gotowe nagrania z folderu audio/ (spis w audio/index.json) mają pierwszeństwo przed lektorem
+        let recordings = new Set();
+        let player = null;
+
+        const recordingPath = (layer, ref, n) => `${layer}/${`${ref.bookCode}_${ref.chapter}_${n}`.replace(/ /g, "_")}.mp3`;
+
+        function stopAudio() {
+            player?.pause();
+            window.speechSynthesis?.cancel();
+        }
+
+        function listenButton(path, text, lang, label) {
+            if (!recordings.has(path)) return speakButton(text, lang, label);
+            const button = el("button", { type: "button", className: "speak" }, "słuchaj");
+            button.setAttribute("aria-label", `Odtwórz nagranie: ${label}`);
+            button.addEventListener("click", () => {
+                stopAudio();
+                player = new Audio(`audio/${path}`);
+                player.play().catch(() => announceAudioError(button));
+            });
+            return button;
+        }
+
+        function announceAudioError(button) {
+            button.replaceChildren("błąd nagrania");
+        }
+
+        // przycisk pojawia się tylko wtedy, gdy urządzenie ma głos w danym języku
+        function speakButton(text, lang, label) {
+            if (!text || !voiceFor(lang)) return "";
+            const button = el("button", { type: "button", className: "speak" }, "czytaj");
+            button.setAttribute("aria-label", `Czytaj na głos: ${label}`);
+            button.addEventListener("click", () => {
+                stopAudio();
+                const utterance = new SpeechSynthesisUtterance(spoken(text, lang));
+                utterance.voice = voiceFor(lang);
+                utterance.lang = utterance.voice.lang;
+                utterance.rate = lang === "pl" ? 1 : .85;
+                speechSynthesis.speak(utterance);
+            });
+            return button;
+        }
+
+        // Co może znaczyć sama forma gramatyczna; objaśnienia ogólne, nie o konkretnym wersecie
+        const FORMS = {
+            G: [
+                ["aoryst", "Aoryst ujmuje czynność jako całość, bez mówienia o jej trwaniu. Zależnie od czasownika może wskazywać jej początek („stał się”), całość albo zakończenie. Poza trybem oznajmującym nie określa czasu."],
+                ["czas teraźniejszy", "Czynność w toku, powtarzana lub zwyczajowa („czyni”, „wciąż czyni”)."],
+                ["imperfectum", "Czynność trwająca lub powtarzana w przeszłości; bywa też próbą („usiłował”) albo początkiem („zaczął”)."],
+                ["perfectum", "Stan będący skutkiem czynności, która się dokonała („jest napisane”)."],
+                ["strona medialna", "Podmiot działa w swoim interesie, na sobie albo sam jest w czynność zaangażowany."],
+                ["tryb łączący", "Możliwość, cel lub warunek („aby”, „jeśli”)."],
+                ["dopełniacz", "Dopełniacz bywa dwuznaczny: „miłość Boga” to miłość, którą ma Bóg, albo miłość do Boga. Rozstrzyga kontekst."]
+            ],
+            H: [
+                ["perfectum następcze", "Po wcześniejszej formie zwykle przyszłość lub polecenie („i uczyni”)."],
+                ["imperfectum następcze", "Zwykła forma opowiadania o przeszłości („i uczynił”)."],
+                ["perfectum", "Czynność widziana jako dokonana całość. Zwykle przeszłość, ale u proroków także przyszłość uważana za pewną („perfectum prorockie”)."],
+                ["imperfectum", "Czynność niedokonana: przyszła, powtarzana, możliwa lub życzona („uczyni”, „czyni”, „może uczynić”)."],
+                ["imiesłów", "Czynność jako trwająca cecha; czas wynika z kontekstu („rodząca”: rodzi albo wkrótce urodzi)."],
+                ["nifal", "Koniugacja nifal: zwykle strona bierna lub zwrotna."],
+                ["piel", "Koniugacja piel: często wzmocnienie czynności albo doprowadzenie do jakiegoś stanu."],
+                ["hifil", "Koniugacja hifil: zwykle sprawczość („sprawić, że ktoś coś zrobi”)."],
+                ["hitpael", "Koniugacja hitpael: zwykle czynność zwrotna lub wzajemna."]
+            ]
+        };
+
+        function formNotes(lang, description) {
+            let rest = description;
+            return FORMS[lang].filter(([name]) => {
+                if (!rest.includes(name)) return false;
+                rest = rest.split(name).join(""); // „imperfectum następcze” nie jest też zwykłym „imperfectum”
+                return true;
+            }).map(([, note]) => note);
+        }
+
+        function wordCard(word, data, lex) {
+            const [surface, translit, code, gram, herePl, hereEn, variant, flag, lemma] = word;
+            const entry = lex[code];
+            const hebrew = gram[0] === "H" && code[0] === "H";
+            const original = text => el("span", { lang: hebrew ? "he" : "grc", dir: hebrew ? "rtl" : "ltr" }, text);
+            const rows = [];
+            const row = (term, ...content) => rows.push(el("dt", {}, term), el("dd", {}, ...content));
+            if (herePl || hereEn) row("tutaj", herePl || hereEn, herePl && hereEn ? el("small", {}, ` (ang. ${hereEn})`) : "");
+            if (entry) {
+                row("hasło", original(entry.l), ` ${entry.t}`);
+                row("podstawowo", entry.pl || entry.en, el("small", {}, ` (ang. ${entry.en})`));
+                if (entry.z.length) row("znaczenia", el("ol", {}, ...entry.z.map(z => el("li", {}, z))));
+                if (entry.n) row("budowa i niuans", entry.n, el("p", { className: "note" }, "Szkic maszynowy; etymologii nie weryfikowano."));
+            } else if (lemma) {
+                row("hasło", original(lemma), el("small", {}, " (brak w słowniku)"));
+            }
+            const description = data.g[gram] || gram.slice(1);
+            const notes = formNotes(code[0] === "H" ? "H" : "G", description);
+            row("gramatyka", description, ...notes.map(note => el("p", { className: "note" }, note)));
+            if (variant) row("warianty", variant);
+            if (flag) row("uwaga", `słowo ${flag}`);
+            if (entry?.same.length) {
+                row("ta sama pisownia, inne słowo", el("ul", {}, ...entry.same.map(([lemma, t, pl, en]) =>
+                    el("li", {}, original(lemma), ` ${t}: ${pl || en}`))));
+            }
+            const wordsOf = value => value.w || value;
+            const places = code ? Object.keys(data.v).filter(key => wordsOf(data.v[key]).some(w => w[2] === code)) : [];
+            if (places.length > 1) {
+                row("w cytatach strony", `${places.length} wersetów: ${places.slice(0, 12).join("; ")}${places.length > 12 ? " …" : ""}`);
+            }
+            return el("div", { className: "card" },
+                el("h4", {}, original(surface), ` ${(translit || "").toLowerCase()} `,
+                    speakButton(surface, hebrew ? "he" : "grc", surface)),
+                el("dl", {}, ...rows),
+                entry ? el("details", {}, el("summary", {}, "Pełne hasło po angielsku"), el("p", { className: "def", lang: "en" }, entry.def)) : "",
+                el("small", {}, "Znaczenia, budowa i niuanse to opracowanie maszynowe na podstawie słownika STEP Bible (CC BY 4.0); sprawdzaj z hasłem angielskim."));
+        }
+
+        // linia oryginału: każde słowo otwiera kartę ze znaczeniami
+        function originalLine(ref, n, data, septuagint) {
+            const found = data?.v[`${ref.bookCode} ${ref.chapter},${n}`];
+            if (!found) return null;
+            const words = septuagint ? found.w : found;
+            const hebrew = !septuagint && words[0][2][0] === "H";
+            const tag = septuagint ? "LXX" : hebrew ? "HEBR" : "GR";
+            const text = el("p", { lang: hebrew ? "he" : "grc", dir: hebrew ? "rtl" : "ltr" });
+            if (septuagint && !words.length) text.append("— brak w tym wydaniu Septuaginty");
+            const holder = el("div", {}, el("div", { className: "line" }, el("span", { className: "tag" }, tag,
+                listenButton(recordingPath(septuagint ? "lxx" : hebrew ? "hbr" : "gr", ref, n),
+                    words.map(w => w[0]).join(" "), hebrew ? "he" : "grc", tag)), text));
+            if (septuagint && words.length) {
+                const lxxNumber = found.ref !== `${ref.chapter},${n}` ? `w Septuagincie to werset ${found.ref}. ` : "";
+                const gap = data.incomplete.includes(`${ref.bookCode} ${ref.chapter},${n}`) ? "Tekst w źródle jest tu niepełny." : "";
+                if (lxxNumber || gap) holder.append(el("p", { className: "note" }, lxxNumber + gap));
+            }
+            let open = null;
+            const close = () => {
+                open?.button.setAttribute("aria-expanded", "false");
+                open?.card.remove();
+                open = null;
+            };
+            words.forEach(word => {
+                const button = el("button", { type: "button", className: word[7] ? "word variant" : "word" }, word[0]);
+                button.setAttribute("aria-expanded", "false");
+                button.addEventListener("click", async () => {
+                    const same = open?.button === button;
+                    close();
+                    if (same) return;
+                    let card;
+                    try {
+                        card = wordCard(word, data, await loadOnce("slownik.json"));
+                    } catch (e) {
+                        card = el("div", { className: "card" }, "Nie udało się wczytać słownika.");
+                    }
+                    close();
+                    open = { button, card };
+                    button.setAttribute("aria-expanded", "true");
+                    holder.append(card);
+                    card.scrollIntoView({ block: "nearest" });
+                });
+                text.append(button, word[0].endsWith("־") ? "" : " ");
+            });
+            return holder;
+        }
+
+        async function fetchVerses(query) {
+            const response = await fetch(`${READER_URL}?${new URLSearchParams(query)}`);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return (await response.json()).verses;
+        }
+
+        // Wiersze porównania: każda wersja ma własną numerację, więc każdy werset BT przeliczany jest osobno
+        function versions(ref) {
+            return [
+                { tag: "VUL", lang: "la", version: "VULGATE", convert: toVulgate },
+                { tag: "ENG", lang: "en", version: DEUTERO.has(ref.bookCode) ? "NRSVCE" : "NIV", convert: toEnglish }
+            ];
+        }
+
+        // Wszystkie zapytania do pośrednika dla jednego odnośnika (ten sam spis trafia na listę dozwolonych)
+        function passageQueries(ref) {
+            const [from, to = from] = ref.verse.split(/[–-]/).map(v => parseInt(v, 10));
+            const numbers = Array.from({ length: to - from + 1 }, (_, i) => from + i);
+            const rows = versions(ref).map(row => {
+                const keys = numbers.map(n => row.convert(ref.bookCode, ref.chapter, n).join(":"));
+                const [first, last] = [keys[0], keys[keys.length - 1]];
+                const range = first === last ? first : `${first}-${last.split(":")[0] === first.split(":")[0] ? last.split(":")[1] : last}`;
+                return { ...row, keys, query: { v: row.version, ref: `${BOOK_NAME_MAP[ref.bookCode]} ${range}` } };
+            });
+            const polish = { id: bibliaMap[ref.bookCode]?.[String(ref.chapter)], od: from, do: to };
+            return { numbers, rows, polish, all: [polish, ...rows.map(row => row.query)] };
+        }
+
+        async function openBubble(ref, links, anchor) {
+            const request = ++bubbleRequest;
+            const bubble = $("bubble"), body = $("bubbleBody");
+            $("bubbleTitle").textContent = ref.label;
+            body.replaceChildren(el("p", {}, "Wczytywanie ze źródeł…"));
+            $("bubbleCredit").replaceChildren(
+                "Kliknij słowo hebrajskie lub greckie, aby zobaczyć znaczenia. BT: Biblia Tysiąclecia, © Pallottinum, za biblia.deon.pl. VUL, ENG (NIV © Biblica) za biblegateway.com. HEBR, GR: STEP Bible, CC BY 4.0. LXX: Septuaginta wyd. H.B. Swete’a, transkrypcja First1KGreek, analiza QuantForge, CC BY-SA 4.0. Otwórz u źródła: ",
+                ...Object.keys(TRANSLATIONS).filter(key => links[key]).map(key => external(links[key], TRANSLATIONS[key])),
+                vaticanusLink(ref) || "");
+            bubble.showPopover();
+            place(bubble, anchor);
+
+            const { numbers, rows, polish: polishQuery, all } = passageQueries(ref);
+            const polish = fetchVerses(polishQuery);
+            const [words, lxx, bt, ...others] = await Promise.allSettled([loadOnce("slowa.json"), loadOnce("septuaginta.json"), polish, ...rows.map(row => fetchVerses(row.query))]);
+            if (request !== bubbleRequest) return; // w międzyczasie otwarto inny odnośnik
+
+            recordings = new Set(await loadOnce("audio/index.json").catch(() => []));
+            if (request !== bubbleRequest) return;
+            const line = (tag, text, lang, path) => el("div", { className: "line" },
+                el("span", { className: "tag" }, tag, listenButton(path, text, lang, tag)),
+                el("p", { lang }, text || "—"));
+            body.replaceChildren(...numbers.map((n, i) => el("section", { className: "verse" },
+                el("h3", {}, `${ref.chapter},${n}`),
+                line("BT", bt.value?.filter(v => v.n === n).map(v => v.text.replace(/\n/g, " ")).join(" "), "pl"),
+                ...rows.map((row, r) => line(row.tag, others[r].value?.find(v => v.key === row.keys[i])?.text, row.lang,
+                    recordingPath(row.tag.toLowerCase(), ref, n))),
+                originalLine(ref, n, words.value) || "",
+                originalLine(ref, n, lxx.value, true) || "")));
+
+            // bez głosu i bez nagrania przycisk znika, więc mówimy dlaczego
+            const silent = [...new Set([...body.querySelectorAll(".line")]
+                .filter(row => !row.querySelector(".speak"))
+                .map(row => row.querySelector(".tag").firstChild.textContent))];
+            if (silent.length) {
+                body.append(el("p", { className: "note" },
+                    `Brak głosu w tej przeglądarce dla: ${silent.join(", ")}. Wszystkie języki czyta Microsoft Edge.`));
+            }
+            place(bubble, anchor);
+        }
+
+        // pod odnośnikiem, a gdy brakuje miejsca, nad nim
+        function place(bubble, anchor) {
+            const a = anchor.getBoundingClientRect(), h = bubble.offsetHeight, w = bubble.offsetWidth;
+            const top = a.bottom + h + 8 <= innerHeight ? a.bottom + 8 : Math.max(8, a.top - h - 8);
+            bubble.style.top = `${top}px`;
+            bubble.style.left = `${Math.max(8, Math.min(a.left, innerWidth - w - 16))}px`;
+        }
+
+        function renderRef(ref) {
+            const links = linksFor(ref);
+            const available = Object.keys(TRANSLATIONS).filter(key => links[key]);
+            if (!available.length) return el("div", { className: "ref" }, el("span", { className: "cite" }, ref.label));
+            const main = available.includes(pref) ? pref : available[0];
+            const cite = external(links[main], ref.label, { className: "cite", title: `Czytaj fragment; Ctrl+klik: ${TRANSLATIONS[main]}` });
+            cite.addEventListener("click", e => {
+                // zwykłe kliknięcie otwiera dymek, z modyfikatorem działa jak zwykły link
+                if (e.ctrlKey || e.metaKey || e.shiftKey || !HTMLElement.prototype.showPopover) return;
+                e.preventDefault();
+                openBubble(ref, links, cite);
+            });
+            const row = el("div", { className: "ref" }, cite);
+            if (main !== pref) row.append(el("small", {}, TRANSLATIONS[main]));
+            const others = available.filter(key => key !== main);
+            if (others.length) {
+                row.append(el("details", {},
+                    el("summary", {}, "przekłady", el("span", { className: "sr" }, ` dla ${ref.label}`)),
+                    ...others.map(key => external(links[key], TRANSLATIONS[key]))));
+            }
+            return row;
+        }
+
+        function renderEntry(p) {
+            const [st, ...nt] = p.refs;
+            const copy = el("a", { className: "copy", href: `#p-${p.id}` }, "kopiuj link");
+            copy.setAttribute("aria-label", `Kopiuj link do proroctwa ${p.id}`);
+            copy.addEventListener("click", () => copyLink(p.id, copy));
+            return el("article", { className: "entry", id: `p-${p.id}`, tabIndex: -1 },
+                el("div", { className: "meta" }, el("span", {}, el("span", { className: "num" }, String(p.id)), ` · ${p.category}`), copy),
+                el("h2", {}, p.title),
+                el("p", { className: "desc" }, p.description),
+                el("div", { className: "synopsis" },
+                    el("div", {}, el("h3", {}, "Stary Testament"), renderRef(st)),
+                    el("div", {}, el("h3", {}, "Nowy Testament"), ...nt.map(renderRef))));
+        }
+
+        // odnośnik działa też bez schowka: kliknięcie i tak ustawia #p-<id> w pasku adresu
+        async function copyLink(id, link) {
+            let message = "skopiowano";
+            try {
+                await navigator.clipboard.writeText(`${location.origin}${location.pathname}#p-${id}`);
+            } catch (e) {
+                message = "skopiuj z paska adresu";
+            }
+            link.textContent = message;
+            $("announce").textContent = message;
+            setTimeout(() => { link.textContent = "kopiuj link"; $("announce").textContent = ""; }, 2500);
+        }
+
+        function choice(name, value, label, count) {
+            const input = el("input", { type: "radio", name, value });
+            return el("label", { className: "choice" }, input, el("span", {}, label, el("small", {}, String(count))));
+        }
+
+        function buildFilters() {
+            const count = (key, value) => entries.filter(p => p[key] === value).length;
+
+            $("categories").append(
+                choice("category", "", "Wszystkie", entries.length),
+                ...CATEGORIES.map(c => choice("category", c, c, count("category", c))));
+
+            $("books").append(choice("book", "", "Wszystkie księgi", entries.length));
+            $("bookSelect").append(new Option(`Wszystkie księgi (${entries.length})`, ""));
+            for (const [group, codes] of BOOK_GROUPS) {
+                const present = codes.filter(code => count("code", code));
+                if (!present.length) continue;
+                const optgroup = el("optgroup", { label: group });
+                $("books").append(el("p", { className: "group" }, group));
+                for (const code of present) {
+                    const name = entries.find(p => p.code === code).book;
+                    $("books").append(choice("book", code, name.replace("Księga ", ""), count("code", code)));
+                    optgroup.append(new Option(`${name} (${count("code", code)})`, code));
+                }
+                $("bookSelect").append(optgroup);
             }
         }
 
-        function showError(message) {
-            const errorContainer = document.getElementById('errorContainer');
-            errorContainer.innerHTML = `<div class="error-message">${message}</div>`;
-            errorContainer.style.display = 'block';
-            document.getElementById('loadingContainer').style.display = 'none';
-        }
-
-        function initializeApp() {
-            allProphecies.forEach(p => {
-                if (p.category) allCategories.add(p.category);
-                if (p.book) allBooks.add(p.book);
-            });
-            selectedBooks = new Set(allBooks);
-            
-            document.getElementById('categoryCount').textContent = allCategories.size;
-            initializeFilters();
-            applyFilters();
-        }
-
-        function initializeFilters() {
-            const categoryFilter = document.getElementById('categoryFilter');
-            const sortedCategories = Array.from(allCategories).sort((a, b) => 
-                (categoryOrder[a] || 999) - (categoryOrder[b] || 999)
-            );
-            
-            sortedCategories.forEach(cat => {
-                const div = document.createElement('div');
-                div.className = 'checkbox-item';
-                div.innerHTML = `<input type="checkbox" class="category-checkbox" value="${cat}" checked><label>${cat}</label>`;
-                categoryFilter.appendChild(div);
-                div.querySelector('input').addEventListener('change', applyFilters);
-            });
-
-            const booksList = document.getElementById('booksList');
-            const sortedBooks = Array.from(allBooks).sort();
-            sortedBooks.forEach(book => {
-                const div = document.createElement('div');
-                div.className = 'book-item';
-                div.innerHTML = `<input type="checkbox" class="book-checkbox" value="${book}" checked><label>${book}</label>`;
-                booksList.appendChild(div);
-                div.querySelector('input').addEventListener('change', (e) => {
-                    if (e.target.checked) selectedBooks.add(book);
-                    else selectedBooks.delete(book);
-                    applyFilters();
-                });
-            });
-
-            document.getElementById('searchInput').addEventListener('input', applyFilters);
+        function syncControls() {
+            $("q").value = state.q;
+            $("bookSelect").value = state.book;
+            for (const input of document.querySelectorAll("input[type=radio]")) {
+                input.checked = input.value === state[input.name];
+            }
         }
 
         function applyFilters() {
-            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
-            const selectedCategories = new Set(
-                Array.from(document.querySelectorAll('.category-checkbox:checked')).map(cb => cb.value)
-            );
-
-            filteredProphecies = allProphecies.filter(prophecy => {
-                const matchesSearch = 
-                    (prophecy.title || '').toLowerCase().includes(searchTerm) ||
-                    (prophecy.description || '').toLowerCase().includes(searchTerm) ||
-                    (prophecy.book || '').toLowerCase().includes(searchTerm) ||
-                    (prophecy.nt || '').toLowerCase().includes(searchTerm);
-                const matchesCategory = selectedCategories.has(prophecy.category);
-                const matchesBook = selectedBooks.has(prophecy.book);
-                return matchesSearch && matchesCategory && matchesBook;
-            });
-
-            filteredProphecies.sort((a, b) => 
-                (categoryOrder[a.category] || 999) - (categoryOrder[b.category] || 999)
-            );
-            
-            renderProphecies();
-            document.getElementById('filteredCount').textContent = filteredProphecies.length;
+            const matches = matcher(state.q);
+            const byCategory = {}, byBook = {};
+            const tally = (counts, key) => { counts[""] = (counts[""] || 0) + 1; counts[key] = (counts[key] || 0) + 1; };
+            let shown = 0;
+            for (const p of entries) {
+                const found = matches(p);
+                const inCategory = !state.category || p.category === state.category;
+                const inBook = !state.book || p.code === state.book;
+                if (found && inBook) tally(byCategory, p.category);
+                if (found && inCategory) tally(byBook, p.code);
+                p.node.hidden = !(found && inCategory && inBook);
+                if (!p.node.hidden) shown++;
+            }
+            for (const input of document.querySelectorAll("input[type=radio]")) {
+                const counts = input.name === "category" ? byCategory : byBook;
+                input.parentNode.querySelector("small").textContent = counts[input.value] || 0;
+            }
+            for (const option of $("bookSelect").options) {
+                option.text = option.text.replace(/\(\d+\)$/, `(${byBook[option.value] || 0})`);
+            }
+            $("count").textContent = `${shown} z ${entries.length}`;
+            $("empty").hidden = shown > 0;
+            $("reset").hidden = !(state.category || state.book || state.q);
         }
 
-        function renderProphecies() {
-            const container = document.getElementById('propheciesContainer');
-            const noResults = document.getElementById('noResults');
-            const sidebar = document.getElementById('sidebar');
+        function writeURL() {
+            const params = new URLSearchParams();
+            if (state.category) params.set("kategoria", state.category);
+            if (state.book) params.set("ksiega", state.book);
+            if (state.q) params.set("q", state.q);
+            history.replaceState(null, "", params.toString() ? `?${params}` : location.pathname);
+        }
 
-            if (filteredProphecies.length === 0) {
-                container.style.display = 'none';
-                noResults.style.display = 'block';
-                sidebar.style.display = 'none';
+        function readURL() {
+            const params = new URLSearchParams(location.search);
+            const category = params.get("kategoria");
+            const book = params.get("ksiega");
+            state.category = CATEGORIES.includes(category) ? category : "";
+            state.book = entries.some(p => p.code === book) ? book : "";
+            state.q = params.get("q") || "";
+        }
+
+        function update(change) {
+            Object.assign(state, change);
+            syncControls();
+            applyFilters();
+            writeURL();
+            const list = $("entries");
+            list.classList.remove("enter");
+            void list.offsetWidth; // restart animacji
+            list.classList.add("enter");
+            // po zmianie filtra z głębi listy wróć na jej początek
+            if ($("lista").getBoundingClientRect().top < 0) $("lista").scrollIntoView();
+        }
+
+        function reset() {
+            update({ category: "", book: "", q: "" });
+            $("q").focus();
+        }
+
+        function goToHash() {
+            const match = location.hash.match(/^#p-(\d+)$/);
+            const entry = match && entries.find(p => p.id === Number(match[1]));
+            if (!entry) return;
+            if (entry.node.hidden) update({ category: "", book: "", q: "" });
+            entry.node.focus({ preventScroll: true });
+            entry.node.scrollIntoView();
+        }
+
+        function renderAll() {
+            for (const p of entries) p.node = renderEntry(p);
+            $("entries").replaceChildren(...entries.map(p => p.node));
+            applyFilters();
+        }
+
+        function trackToolbarHeight() {
+            const set = () => document.documentElement.style.setProperty("--bar", `${$("toolbar").offsetHeight}px`);
+            new ResizeObserver(set).observe($("toolbar"));
+            set();
+        }
+
+        async function loadJSON(file) {
+            const response = await fetch(file);
+            if (!response.ok) throw new Error(`${file}: HTTP ${response.status}`);
+            return response.json();
+        }
+
+        async function loadData() {
+            window.speechSynthesis?.getVoices(); // głosy internetowe dochodzą z opóźnieniem
+            trackToolbarHeight();
+            // localStorage rzuca wyjątek, gdy przeglądarka blokuje dane witryn
+            try { pref = localStorage.getItem("przeklad") || pref; } catch (e) {}
+            if (!Object.hasOwn(TRANSLATIONS, pref)) pref = "deon";
+            $("pref").value = pref;
+
+            try {
+                bibliaMap = await loadJSON("biblia_map.json");
+                const data = await loadJSON("proroctwa1.json");
+                if (!Array.isArray(data)) throw new Error("Proroctwa nie są tablicą JSON");
+
+                entries = data.filter((p, i, a) => a.findIndex(t => t.id === p.id) === i)
+                    .map(prepare);
+
+                buildFilters();
+                readURL();
+                syncControls();
+                renderAll();
+                $("status").hidden = true;
+            } catch (error) {
+                $("status").textContent = `Nie udało się wczytać danych. ${error.message}`;
+                console.error(error);
                 return;
             }
 
-            container.style.display = 'grid';
-            noResults.style.display = 'none';
-            sidebar.style.display = 'block';
-            container.innerHTML = '';
-
-            filteredProphecies.forEach((prophecy) => {
-                const card = createProphecyCard(prophecy);
-                container.appendChild(card);
+            $("q").addEventListener("input", e => update({ q: e.target.value }));
+            $("bookSelect").addEventListener("change", e => update({ book: e.target.value }));
+            for (const id of ["categories", "books"]) {
+                $(id).addEventListener("change", e => update({ [e.target.name]: e.target.value }));
+            }
+            $("reset").addEventListener("click", reset);
+            $("emptyReset").addEventListener("click", reset);
+            $("pref").addEventListener("change", e => {
+                pref = e.target.value;
+                try { localStorage.setItem("przeklad", pref); } catch (err) {}
+                renderAll();
             });
-        }
-
-        function createProphecyCard(prophecy) {
-            const card = document.createElement('div');
-            card.className = 'prophecy-card';
-
-            const stParsed = parseReference(`${prophecy.book} ${prophecy.chapter},${prophecy.verses}`);
-            let stLinksHTML = '';
-            if (stParsed) {
-                const deonLinkST = getDeonLink(stParsed.bookCode, stParsed.chapter, stParsed.verse);
-                const pismoSwieteLinkST = getPismoSwieteLinkV3(stParsed.bookCode, stParsed.chapter, stParsed.verse);
-                const bibleLinksVulgNIV = getBibleGatewayLinks(stParsed.bookCode, stParsed.chapter, stParsed.verse);
-                
-                if (bibleLinksVulgNIV) {
-                    stLinksHTML = `<div class="reference-links">
-                        ${deonLinkST ? `<a href="${deonLinkST}" target="_blank" class="ref-link deon">🔴 Deon</a>` : ''}
-                        ${pismoSwieteLinkST ? `<a href="${pismoSwieteLinkST}" target="_blank" class="ref-link pawel">🟢 Św. Paweł</a>` : ''}
-                        <a href="${bibleLinksVulgNIV.vulgata}" target="_blank" class="ref-link vulgata">🔵 Vulgata</a>
-                        <a href="${bibleLinksVulgNIV.niv}" target="_blank" class="ref-link niv">🟣 ENG</a>
-                    </div>`;
-                }
-            }
-
-            let ntHTML = '';
-            if (prophecy.nt) {
-                const ntParsed = parseReference(prophecy.nt);
-                if (ntParsed) {
-                    const deonLinkNT = getDeonLink(ntParsed.bookCode, ntParsed.chapter, ntParsed.verse);
-                    const pismoSwieteLinkNT = getPismoSwieteLinkV3(ntParsed.bookCode, ntParsed.chapter, ntParsed.verse);
-                    const bibleLinksNT = getBibleGatewayLinks(ntParsed.bookCode, ntParsed.chapter, ntParsed.verse);
-                    
-                    if (bibleLinksNT) {
-                        const ntLinksHTML = `<div class="reference-links">
-                            ${deonLinkNT ? `<a href="${deonLinkNT}" target="_blank" class="ref-link deon">🔴 Deon</a>` : ''}
-                            ${pismoSwieteLinkNT ? `<a href="${pismoSwieteLinkNT}" target="_blank" class="ref-link pawel">🟢 Św. Paweł</a>` : ''}
-                            <a href="${bibleLinksNT.vulgata}" target="_blank" class="ref-link vulgata">🔵 Vulgata</a>
-                            <a href="${bibleLinksNT.niv}" target="_blank" class="ref-link niv">🟣 ENG</a>
-                        </div>`;
-                        
-                        ntHTML = `<div class="reference-section">
-                            <div class="reference-label">✅ Wypełnienie (Nowy Testament) <span class="testament-badge nt">NT</span></div>
-                            <div class="reference nt">
-                                <div class="reference-citation">${prophecy.nt}</div>
-                                ${ntLinksHTML}
-                            </div>
-                        </div>`;
-                    }
-                }
-            }
-
-            card.innerHTML = `
-                <div class="prophecy-header">
-                    <span class="prophecy-id">#${prophecy.id}</span>
-                    <span class="prophecy-category">${prophecy.category}</span>
-                </div>
-                <div class="prophecy-title">${prophecy.title}</div>
-                <div class="prophecy-description">"${prophecy.description}"</div>
-                <div class="references">
-                    <div class="reference-section">
-                        <div class="reference-label">📖 Źródło (Stary Testament) <span class="testament-badge">ST</span></div>
-                        <div class="reference">
-                            <div class="reference-citation">${prophecy.book} ${prophecy.chapter}:${prophecy.verses}</div>
-                            ${stLinksHTML}
-                        </div>
-                    </div>
-                    ${ntHTML}
-                </div>
-            `;
-            return card;
-        }
-
-        function resetFilters() {
-            document.getElementById('searchInput').value = '';
-            document.querySelectorAll('.category-checkbox').forEach(cb => cb.checked = true);
-            document.querySelectorAll('.book-checkbox').forEach(cb => cb.checked = true);
-            selectedBooks = new Set(allBooks);
-            applyFilters();
+            addEventListener("hashchange", goToHash);
+            goToHash();
         }
 
         document.addEventListener('DOMContentLoaded', loadData);
